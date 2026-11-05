@@ -1,5 +1,5 @@
 {
-  "schema": "hyperstratum-integration-0.1",
+  "schema": "hyperfields-hypergraph-0.2",
   "classification": "FRAME",
   "bridges": [
     {
@@ -99,6 +99,639 @@
       ],
       "obligations": [
         "Supply observables, units, sources and sinks, and refutable applicability bounds."
+      ]
+    }
+  ],
+  "ast_graphs": [
+    {
+      "field": "hyperlogic",
+      "module": "Hyperfields.Fields.Hyperlogic",
+      "nodes": [
+        {
+          "id": "Hyperlogic",
+          "kind": "module"
+        },
+        {
+          "id": "entry",
+          "kind": "entry"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperlogic",
+          "target": "entry",
+          "relation": "contains"
+        }
+      ]
+    },
+    {
+      "field": "hypermath",
+      "module": "Hyperfields.Fields.Hypermath",
+      "nodes": [
+        {
+          "id": "Hypermath",
+          "kind": "module"
+        },
+        {
+          "id": "entry",
+          "kind": "entry"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hypermath",
+          "target": "entry",
+          "relation": "contains"
+        }
+      ]
+    },
+    {
+      "field": "hypergeometry",
+      "module": "Hyperfields.Fields.Hypergeometry",
+      "nodes": [
+        {
+          "id": "Hypergeometry",
+          "kind": "module"
+        },
+        {
+          "id": "MetricSpace",
+          "kind": "structure"
+        },
+        {
+          "id": "ChartTransition",
+          "kind": "structure"
+        },
+        {
+          "id": "transportPath",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hypergeometry",
+          "target": "MetricSpace",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergeometry",
+          "target": "ChartTransition",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergeometry",
+          "target": "transportPath",
+          "relation": "contains"
+        },
+        {
+          "source": "ChartTransition",
+          "target": "MetricSpace",
+          "relation": "contains-field"
+        },
+        {
+          "source": "transportPath",
+          "target": "ChartTransition",
+          "relation": "consumes"
+        }
+      ]
+    },
+    {
+      "field": "hypertopology",
+      "module": "Hyperfields.Fields.Hypertopology",
+      "nodes": [
+        {
+          "id": "Hypertopology",
+          "kind": "module"
+        },
+        {
+          "id": "FiniteTopology",
+          "kind": "structure"
+        },
+        {
+          "id": "continuousBetween",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hypertopology",
+          "target": "FiniteTopology",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypertopology",
+          "target": "continuousBetween",
+          "relation": "contains"
+        },
+        {
+          "source": "continuousBetween",
+          "target": "FiniteTopology",
+          "relation": "consumes"
+        }
+      ]
+    },
+    {
+      "field": "hyperstructure",
+      "module": "Hyperfields.Fields.Hyperstructure",
+      "nodes": [
+        {
+          "id": "Hyperstructure",
+          "kind": "module"
+        },
+        {
+          "id": "SempiternalityView",
+          "kind": "structure"
+        },
+        {
+          "id": "SempiternalityView.relations",
+          "kind": "relation"
+        },
+        {
+          "id": "RecursiveStructure",
+          "kind": "structure"
+        },
+        {
+          "id": "RecursiveStructure.wellShaped",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperstructure",
+          "target": "SempiternalityView",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperstructure",
+          "target": "SempiternalityView.relations",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperstructure",
+          "target": "RecursiveStructure",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperstructure",
+          "target": "RecursiveStructure.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "SempiternalityView.relations",
+          "target": "SempiternalityView",
+          "relation": "consumes"
+        },
+        {
+          "source": "RecursiveStructure.wellShaped",
+          "target": "RecursiveStructure",
+          "relation": "validates"
+        }
+      ]
+    },
+    {
+      "field": "hypermechanics",
+      "module": "Hyperfields.Fields.Hypermechanics",
+      "nodes": [
+        {
+          "id": "Hypermechanics",
+          "kind": "module"
+        },
+        {
+          "id": "MechanismState",
+          "kind": "structure"
+        },
+        {
+          "id": "RewriteRule",
+          "kind": "structure"
+        },
+        {
+          "id": "applyRule",
+          "kind": "operation"
+        },
+        {
+          "id": "independent",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hypermechanics",
+          "target": "MechanismState",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermechanics",
+          "target": "RewriteRule",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermechanics",
+          "target": "applyRule",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermechanics",
+          "target": "independent",
+          "relation": "contains"
+        },
+        {
+          "source": "applyRule",
+          "target": "MechanismState",
+          "relation": "consumes"
+        },
+        {
+          "source": "applyRule",
+          "target": "RewriteRule",
+          "relation": "consumes"
+        },
+        {
+          "source": "independent",
+          "target": "RewriteRule",
+          "relation": "compares"
+        }
+      ]
+    },
+    {
+      "field": "hyperdynamics",
+      "module": "Hyperfields.Fields.Hyperdynamics",
+      "nodes": [
+        {
+          "id": "Hyperdynamics",
+          "kind": "module"
+        },
+        {
+          "id": "TransitionSystem",
+          "kind": "structure"
+        },
+        {
+          "id": "reachable",
+          "kind": "relation"
+        },
+        {
+          "id": "pathLifts",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperdynamics",
+          "target": "TransitionSystem",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperdynamics",
+          "target": "reachable",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperdynamics",
+          "target": "pathLifts",
+          "relation": "contains"
+        },
+        {
+          "source": "reachable",
+          "target": "TransitionSystem",
+          "relation": "consumes"
+        },
+        {
+          "source": "pathLifts",
+          "target": "TransitionSystem",
+          "relation": "consumes"
+        }
+      ]
+    },
+    {
+      "field": "hyperemergence",
+      "module": "Hyperfields.Fields.Hyperemergence",
+      "nodes": [
+        {
+          "id": "Hyperemergence",
+          "kind": "module"
+        },
+        {
+          "id": "entry",
+          "kind": "entry"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperemergence",
+          "target": "entry",
+          "relation": "contains"
+        }
+      ]
+    },
+    {
+      "field": "hyperorganization",
+      "module": "Hyperfields.Fields.Hyperorganization",
+      "nodes": [
+        {
+          "id": "Hyperorganization",
+          "kind": "module"
+        },
+        {
+          "id": "Phase",
+          "kind": "inductive"
+        },
+        {
+          "id": "Rule",
+          "kind": "structure"
+        },
+        {
+          "id": "protection",
+          "kind": "operation"
+        },
+        {
+          "id": "authorityHeight",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperorganization",
+          "target": "Phase",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperorganization",
+          "target": "Rule",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperorganization",
+          "target": "protection",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperorganization",
+          "target": "authorityHeight",
+          "relation": "contains"
+        },
+        {
+          "source": "protection",
+          "target": "Rule",
+          "relation": "consumes"
+        },
+        {
+          "source": "authorityHeight",
+          "target": "Rule",
+          "relation": "consumes"
+        },
+        {
+          "source": "authorityHeight",
+          "target": "Phase",
+          "relation": "returns"
+        }
+      ]
+    },
+    {
+      "field": "hyperreality",
+      "module": "Hyperfields.Fields.Hyperreality",
+      "nodes": [
+        {
+          "id": "Hyperreality",
+          "kind": "module"
+        },
+        {
+          "id": "entry",
+          "kind": "entry"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperreality",
+          "target": "entry",
+          "relation": "contains"
+        }
+      ]
+    },
+    {
+      "field": "hyperprobability",
+      "module": "Hyperfields.Fields.Hyperprobability",
+      "nodes": [
+        {
+          "id": "Hyperprobability",
+          "kind": "module"
+        },
+        {
+          "id": "entry",
+          "kind": "entry"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperprobability",
+          "target": "entry",
+          "relation": "contains"
+        }
+      ]
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "semantic-registers",
+      "sources": [
+        {
+          "field": "hyperlogic",
+          "nodes": [
+            "entry"
+          ],
+          "role": "source register: shape, matter, reading",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hypermath",
+          "nodes": [
+            "entry"
+          ],
+          "role": "target register: substance, syntax, semantics",
+          "classification": "FRAME"
+        }
+      ],
+      "relation": "interpretation",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "shape",
+          "target": "substance",
+          "meaning": "Shape is read across the bridge as the organization of substance; this correspondence does not identify shape with substance."
+        },
+        {
+          "source": "matter",
+          "target": "syntax",
+          "meaning": "Matter is read across the bridge as what syntax composes; this correspondence does not reduce material existence to notation."
+        },
+        {
+          "source": "reading",
+          "target": "semantics",
+          "meaning": "Reading is read across the bridge as semantic interpretation; this correspondence does not collapse an act of reading into a fixed meaning."
+        }
+      ],
+      "preserves": [
+        "the order of the three user-declared register correspondences",
+        "the distinction between a correspondence and an equality"
+      ],
+      "excludes": [
+        "shape equals substance",
+        "matter equals syntax",
+        "reading equals semantics",
+        "either endpoint certifying the other field"
+      ],
+      "obligations": [
+        "Supply field-native derivations before promoting any register correspondence beyond an open bridge."
+      ]
+    },
+    {
+      "id": "emergence-organization",
+      "sources": [
+        {
+          "field": "hypergeometry",
+          "nodes": [
+            "MetricSpace",
+            "ChartTransition",
+            "transportPath"
+          ],
+          "role": "geometric form and transport",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hypertopology",
+          "nodes": [
+            "FiniteTopology",
+            "continuousBetween"
+          ],
+          "role": "topological neighborhood and continuity",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperstructure",
+          "nodes": [
+            "SempiternalityView",
+            "SempiternalityView.relations",
+            "RecursiveStructure",
+            "RecursiveStructure.wellShaped"
+          ],
+          "role": "component relations and recursive structural closure",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hypermechanics",
+          "nodes": [
+            "MechanismState",
+            "RewriteRule",
+            "applyRule",
+            "independent"
+          ],
+          "role": "admissible change and local independence",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperdynamics",
+          "nodes": [
+            "TransitionSystem",
+            "reachable",
+            "pathLifts"
+          ],
+          "role": "transition, reachability, and lifted paths",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hyperemergence",
+          "nodes": [
+            "entry"
+          ],
+          "role": "emergent novelty",
+          "classification": "OPEN"
+        },
+        {
+          "field": "hyperorganization",
+          "nodes": [
+            "Phase",
+            "Rule",
+            "protection",
+            "authorityHeight"
+          ],
+          "role": "organized phase, rule, protection, and authority structure",
+          "classification": "FRAME"
+        }
+      ],
+      "relation": "representation",
+      "order": "coemergent",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "geometric, topological, recursive, mechanical, and dynamical AST structure",
+          "target": "emergent novelty with organized constraint",
+          "meaning": "The five source selections jointly provide the structural context in which emergence and organization are represented as co-arising but non-identical targets."
+        }
+      ],
+      "preserves": [
+        "the internal AST structure owned by every participating field",
+        "all five source roles rather than a pairwise flattening",
+        "the distinction between emergent novelty and organized constraint",
+        "co-emergence rather than an arbitrary precedence between the two targets"
+      ],
+      "excludes": [
+        "reducing the hyperedge to independent pairwise bridges",
+        "equating Hyperemergence with Hyperorganization",
+        "claiming the selected source nodes are sufficient for either target",
+        "promoting a portal entry into an implementation that its field does not expose"
+      ],
+      "obligations": [
+        "Derive field-native maps from each selected source AST into both target accounts.",
+        "Construct a substantive coupling in which topological continuity, structure component relations, mechanical rewrites, dynamical paths, and geometric transport commute under independently stated acceptance criteria.",
+        "State and test the joint condition under which emergence and organization co-arise.",
+        "Replace portal-only entry selections when Hyperemergence exposes deeper native declarations."
+      ]
+    },
+    {
+      "id": "reality-probability",
+      "sources": [
+        {
+          "field": "hyperreality",
+          "nodes": [
+            "entry"
+          ],
+          "role": "reality account",
+          "classification": "OPEN"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hyperprobability",
+          "nodes": [
+            "entry"
+          ],
+          "role": "probability account conditioned on reality",
+          "classification": "OPEN"
+        }
+      ],
+      "relation": "representation",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "reality",
+          "target": "hyperprobability",
+          "meaning": "The probability account is formed after a reality account supplies what its possibilities range over; no numerical probability law is inferred from ordering alone."
+        }
+      ],
+      "preserves": [
+        "Hyperreality as the prior structural context",
+        "Hyperprobability as a distinct later account",
+        "uncertainty where no probability measure has been supplied"
+      ],
+      "excludes": [
+        "probability preceding reality",
+        "probability as frequency without a declared sample semantics",
+        "physical truth from an abstract probability value"
+      ],
+      "obligations": [
+        "Specify the reality-relative possibility space and probability semantics in field-native terms."
       ]
     }
   ]
