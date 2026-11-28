@@ -474,11 +474,39 @@ implementation.
 -- L4DEL: intuition: Each hyperedge endpoint selects actual exposed declarations from its owning field instead of treating a repository name as an atomic vertex.
 /-- The field-owned code AST fragments selected by the current hyperedges. -/
 def declaredFieldAstGraphs : List FieldAstGraph := [
-  fieldAst .hyperlogic [
-    ("entry", .entry)
+  (fieldAst .hyperlogic [
+    ("Status", .inductive),
+    ("LogicRelation", .inductive),
+    ("SignModel", .structure),
+    ("SignModel.wellShaped", .relation),
+    ("isModel", .relation),
+    ("interderivable", .relation),
+    ("strengthOrderHolds", .relation),
+    ("closesHold", .relation)
+  ]).withInternalArcs [
+    { source := "SignModel.wellShaped", target := "SignModel", relation := "validates" },
+    { source := "isModel", target := "SignModel", relation := "consumes" },
+    { source := "isModel", target := "Status", relation := "returns" },
+    { source := "interderivable", target := "SignModel", relation := "consumes" },
+    { source := "strengthOrderHolds", target := "SignModel", relation := "consumes" },
+    { source := "closesHold", target := "SignModel", relation := "consumes" }
   ],
-  fieldAst .hypermath [
-    ("entry", .entry)
+  (fieldAst .hypermath [
+    ("FiltrationRung", .inductive),
+    ("FinFormKernel", .structure),
+    ("FinFormKernel.wellShaped", .relation),
+    ("DEntry", .structure),
+    ("abstractedFrom", .operation),
+    ("reflectionEntry", .operation),
+    ("derivableIn", .relation),
+    ("CompositeState", .structure),
+    ("stepComposite", .operation)
+  ]).withInternalArcs [
+    { source := "FinFormKernel.wellShaped", target := "FinFormKernel", relation := "validates" },
+    { source := "abstractedFrom", target := "DEntry", relation := "returns" },
+    { source := "reflectionEntry", target := "DEntry", relation := "returns" },
+    { source := "derivableIn", target := "DEntry", relation := "consumes" },
+    { source := "stepComposite", target := "CompositeState", relation := "consumes" }
   ],
   (fieldAst .hypergeometry [
     ("MetricSpace", .structure),
@@ -521,8 +549,19 @@ def declaredFieldAstGraphs : List FieldAstGraph := [
     { source := "reachable", target := "TransitionSystem", relation := "consumes" },
     { source := "pathLifts", target := "TransitionSystem", relation := "consumes" }
   ],
-  fieldAst .hyperemergence [
-    ("entry", .entry)
+  (fieldAst .hyperemergence [
+    ("Target", .inductive),
+    ("Stabilization", .structure),
+    ("Candidate", .structure),
+    ("Candidate.wellShaped", .relation),
+    ("Verdict", .inductive),
+    ("Reading", .structure),
+    ("assess", .operation)
+  ]).withInternalArcs [
+    { source := "Candidate", target := "Stabilization", relation := "contains-field" },
+    { source := "Candidate.wellShaped", target := "Candidate", relation := "validates" },
+    { source := "assess", target := "Candidate", relation := "consumes" },
+    { source := "assess", target := "Reading", relation := "returns" }
   ],
   (fieldAst .hyperorganization [
     ("Phase", .inductive),
@@ -534,11 +573,289 @@ def declaredFieldAstGraphs : List FieldAstGraph := [
     { source := "authorityHeight", target := "Rule", relation := "consumes" },
     { source := "authorityHeight", target := "Phase", relation := "returns" }
   ],
-  fieldAst .hyperreality [
-    ("entry", .entry)
+  (fieldAst .hyperreality [
+    ("RealityKind", .inductive),
+    ("controlledBefore", .relation),
+    ("arealityCanSimulate", .relation),
+    ("obtainableFromPreality", .relation),
+    ("RealityRegistry", .structure),
+    ("RealityRegistry.wellShaped", .relation),
+    ("wellFounded", .relation),
+    ("suBisimCriterion", .relation)
+  ]).withInternalArcs [
+    { source := "controlledBefore", target := "RealityKind", relation := "consumes" },
+    { source := "arealityCanSimulate", target := "RealityKind", relation := "consumes" },
+    { source := "obtainableFromPreality", target := "RealityKind", relation := "consumes" },
+    { source := "RealityRegistry.wellShaped", target := "RealityRegistry", relation := "validates" },
+    { source := "wellFounded", target := "RealityRegistry", relation := "consumes" },
+    { source := "suBisimCriterion", target := "RealityRegistry", relation := "consumes" }
   ],
-  fieldAst .hyperprobability [
-    ("entry", .entry)
+  (fieldAst .hyperprobability [
+    ("Guarantee", .inductive),
+    ("AttractorKind", .inductive),
+    ("FiniteUniverse", .structure),
+    ("FiniteUniverse.wellShaped", .relation),
+    ("closedClasses", .operation),
+    ("nextLevelSucc", .operation),
+    ("guarantees", .operation),
+    ("guaranteeFrom", .operation)
+  ]).withInternalArcs [
+    { source := "FiniteUniverse.wellShaped", target := "FiniteUniverse", relation := "validates" },
+    { source := "closedClasses", target := "FiniteUniverse", relation := "consumes" },
+    { source := "guarantees", target := "FiniteUniverse", relation := "consumes" },
+    { source := "guarantees", target := "Guarantee", relation := "returns" },
+    { source := "guaranteeFrom", target := "Guarantee", relation := "returns" }
+  ],
+  (fieldAst .hyperphysics [
+    ("Warrant", .inductive),
+    ("LawTransport", .structure),
+    ("LawTransport.wellShaped", .relation),
+    ("DepthTier", .inductive),
+    ("AuditRecord", .structure),
+    ("AuditRecord.honest", .relation),
+    ("ValidityBounds", .structure),
+    ("evaluateTierPromotion", .operation),
+    ("stepHysteresis", .operation),
+    ("schedulePromotions", .operation),
+    ("RouteEvidence", .structure),
+    ("RouteEvidence.admissible", .relation),
+    ("FaceFluxExchange", .structure),
+    ("faceFluxRewriteRule", .operation),
+    ("scaleBalanceConserved", .relation)
+  ]).withInternalArcs [
+    { source := "LawTransport", target := "Warrant", relation := "contains-field" },
+    { source := "LawTransport.wellShaped", target := "LawTransport", relation := "validates" },
+    { source := "AuditRecord.honest", target := "AuditRecord", relation := "validates" },
+    { source := "evaluateTierPromotion", target := "ValidityBounds", relation := "consumes" },
+    { source := "evaluateTierPromotion", target := "DepthTier", relation := "returns" },
+    { source := "stepHysteresis", target := "DepthTier", relation := "consumes" },
+    { source := "schedulePromotions", target := "DepthTier", relation := "consumes" },
+    { source := "RouteEvidence.admissible", target := "RouteEvidence", relation := "validates" },
+    { source := "faceFluxRewriteRule", target := "FaceFluxExchange", relation := "consumes" }
+  ],
+  (fieldAst .ordinatics [
+    ("BoundedOrdinal", .structure),
+    ("normalize", .operation),
+    ("isLimit", .relation),
+    ("lt", .relation),
+    ("add", .operation),
+    ("mul", .operation),
+    ("hessenbergAdd", .operation),
+    ("hessenbergMul", .operation),
+    ("leftSub", .operation),
+    ("fundamentalStep", .operation)
+  ]).withInternalArcs [
+    { source := "normalize", target := "BoundedOrdinal", relation := "returns" },
+    { source := "isLimit", target := "BoundedOrdinal", relation := "consumes" },
+    { source := "add", target := "BoundedOrdinal", relation := "returns" },
+    { source := "hessenbergAdd", target := "BoundedOrdinal", relation := "returns" },
+    { source := "leftSub", target := "BoundedOrdinal", relation := "returns" },
+    { source := "fundamentalStep", target := "BoundedOrdinal", relation := "returns" }
+  ],
+  (fieldAst .hyperorder [
+    ("OrderVerdict", .inductive),
+    ("Order", .structure),
+    ("Order.wellShaped", .relation),
+    ("compare", .operation)
+  ]).withInternalArcs [
+    { source := "Order.wellShaped", target := "Order", relation := "validates" },
+    { source := "compare", target := "Order", relation := "consumes" },
+    { source := "compare", target := "OrderVerdict", relation := "returns" }
+  ],
+  (fieldAst .hyperchaos [
+    ("Standing", .inductive),
+    ("Usage", .structure),
+    ("Ruling", .structure),
+    ("Ruling.wellShaped", .relation),
+    ("defaultRuling", .operation)
+  ]).withInternalArcs [
+    { source := "Ruling.wellShaped", target := "Ruling", relation := "validates" },
+    { source := "defaultRuling", target := "Ruling", relation := "returns" }
+  ],
+  (fieldAst .hyperspace [
+    ("Channel", .structure),
+    ("Observation", .structure),
+    ("Slice", .structure),
+    ("Slice.wellShaped", .relation),
+    ("adjacent", .relation),
+    ("observableFrom", .relation),
+    ("observedFrom", .relation)
+  ]).withInternalArcs [
+    { source := "Slice.wellShaped", target := "Slice", relation := "validates" },
+    { source := "adjacent", target := "Slice", relation := "consumes" },
+    { source := "observableFrom", target := "Channel", relation := "consumes" },
+    { source := "observedFrom", target := "Observation", relation := "consumes" }
+  ],
+  (fieldAst .hypertime [
+    ("TimeFrame", .structure),
+    ("TimeFrame.wellShaped", .relation),
+    ("declaredPrecedes", .relation)
+  ]).withInternalArcs [
+    { source := "TimeFrame.wellShaped", target := "TimeFrame", relation := "validates" },
+    { source := "declaredPrecedes", target := "TimeFrame", relation := "consumes" }
+  ],
+  (fieldAst .hyperchemistry [
+    ("SatStatus", .inductive),
+    ("PortSpec", .structure),
+    ("PortRelation", .structure),
+    ("PortRelation.wellShaped", .relation),
+    ("Wire", .structure),
+    ("CompositionOutcome", .structure),
+    ("composePorts", .operation)
+  ]).withInternalArcs [
+    { source := "PortRelation.wellShaped", target := "PortRelation", relation := "validates" },
+    { source := "composePorts", target := "PortRelation", relation := "consumes" },
+    { source := "composePorts", target := "CompositionOutcome", relation := "returns" },
+    { source := "CompositionOutcome", target := "SatStatus", relation := "contains-field" }
+  ],
+  (fieldAst .hyperobjectivity [
+    ("CheckStatus", .inductive),
+    ("ObjectPresentation", .structure),
+    ("PresentationTransport", .structure),
+    ("ObjectRegistry", .structure),
+    ("ObjectRegistry.wellShaped", .relation),
+    ("sameObjectCandidate", .relation),
+    ("checkInvariant", .operation)
+  ]).withInternalArcs [
+    { source := "ObjectRegistry.wellShaped", target := "ObjectRegistry", relation := "validates" },
+    { source := "sameObjectCandidate", target := "ObjectRegistry", relation := "consumes" },
+    { source := "checkInvariant", target := "CheckStatus", relation := "returns" }
+  ],
+  (fieldAst .hypersubjectivity [
+    ("SubjStatus", .inductive),
+    ("SubjectClaim", .structure),
+    ("ObjectRef", .structure),
+    ("Perspective", .structure),
+    ("LinkClaim", .structure),
+    ("LinkResult", .structure),
+    ("evaluateLink", .operation)
+  ]).withInternalArcs [
+    { source := "evaluateLink", target := "LinkClaim", relation := "consumes" },
+    { source := "evaluateLink", target := "LinkResult", relation := "returns" },
+    { source := "LinkResult", target := "SubjStatus", relation := "contains-field" }
+  ],
+  (fieldAst .hyperethics [
+    ("WillComponent", .inductive),
+    ("WillRole", .inductive),
+    ("roleOf", .operation),
+    ("temporalChain", .operation),
+    ("InvariantSource", .inductive),
+    ("WillProfile", .structure),
+    ("isTrueMoralOperator", .relation),
+    ("ArchitectRecord", .structure),
+    ("architectRecordCoherent", .relation)
+  ]).withInternalArcs [
+    { source := "roleOf", target := "WillComponent", relation := "consumes" },
+    { source := "roleOf", target := "WillRole", relation := "returns" },
+    { source := "isTrueMoralOperator", target := "WillProfile", relation := "consumes" },
+    { source := "architectRecordCoherent", target := "ArchitectRecord", relation := "validates" }
+  ],
+  (fieldAst .metamathethicology [
+    ("MetaDomain", .inductive),
+    ("Judgment", .structure),
+    ("BridgeRule", .structure),
+    ("BridgeRule.wellShaped", .relation),
+    ("OperationSpace", .structure),
+    ("OperationSpace.wellShaped", .relation),
+    ("closeSpace", .operation)
+  ]).withInternalArcs [
+    { source := "BridgeRule.wellShaped", target := "BridgeRule", relation := "validates" },
+    { source := "OperationSpace.wellShaped", target := "OperationSpace", relation := "validates" },
+    { source := "closeSpace", target := "OperationSpace", relation := "consumes" },
+    { source := "Judgment", target := "MetaDomain", relation := "contains-field" }
+  ],
+  (fieldAst .hyperstratum [
+    ("EpistemicClass", .inductive),
+    ("BridgeRelation", .inductive),
+    ("BridgeContract", .structure),
+    ("BridgeContract.wellShaped", .relation),
+    ("ExecutionEdge", .structure),
+    ("executionOrder", .operation)
+  ]).withInternalArcs [
+    { source := "BridgeContract.wellShaped", target := "BridgeContract", relation := "validates" },
+    { source := "executionOrder", target := "ExecutionEdge", relation := "consumes" },
+    { source := "BridgeContract", target := "EpistemicClass", relation := "contains-field" }
+  ],
+  (fieldAst .groundedHypersetTheory [
+    ("APG", .structure),
+    ("isEmpty", .relation),
+    ("hasCycles", .relation),
+    ("isWellFounded", .relation),
+    ("bisimilar", .relation),
+    ("canonicalSize", .operation)
+  ]).withInternalArcs [
+    { source := "isEmpty", target := "APG", relation := "consumes" },
+    { source := "hasCycles", target := "APG", relation := "consumes" },
+    { source := "isWellFounded", target := "APG", relation := "consumes" },
+    { source := "bisimilar", target := "APG", relation := "compares" },
+    { source := "canonicalSize", target := "APG", relation := "consumes" }
+  ],
+  (fieldAst .groundedHypercalculi [
+    ("TuringDegree", .structure),
+    ("TuringDegree.jump", .operation),
+    ("ComputationalQuery", .structure),
+    ("TierVerdict", .inductive),
+    ("decideAtTier", .operation),
+    ("analyzeConclusionLevel", .operation),
+    ("evalStagesWithinBudget", .operation)
+  ]).withInternalArcs [
+    { source := "TuringDegree.jump", target := "TuringDegree", relation := "returns" },
+    { source := "decideAtTier", target := "ComputationalQuery", relation := "consumes" },
+    { source := "decideAtTier", target := "TierVerdict", relation := "returns" },
+    { source := "analyzeConclusionLevel", target := "TierVerdict", relation := "returns" }
+  ],
+  (fieldAst .hypergrammar [
+    ("Discipline", .inductive),
+    ("Warrant", .inductive),
+    ("Position", .structure),
+    ("Orbit", .structure),
+    ("Signature", .structure),
+    ("Residue", .structure),
+    ("Fold", .structure),
+    ("Fold.residue", .operation),
+    ("combineWarrant", .operation),
+    ("noTerminal", .relation),
+    ("noInitial", .relation)
+  ]).withInternalArcs [
+    { source := "Fold", target := "Signature", relation := "contains-field" },
+    { source := "Fold.residue", target := "Fold", relation := "consumes" },
+    { source := "Fold.residue", target := "Residue", relation := "returns" },
+    { source := "combineWarrant", target := "Warrant", relation := "consumes" },
+    { source := "noTerminal", target := "Signature", relation := "consumes" },
+    { source := "noInitial", target := "Signature", relation := "consumes" }
+  ],
+  (fieldAst .hyperbiology [
+    ("Wiring", .inductive),
+    ("BitState", .structure),
+    ("transition", .operation),
+    ("eventualCycle", .operation),
+    ("observationalQuotient", .operation),
+    ("wiringQuotient", .operation),
+    ("reactionBalanced", .relation)
+  ]).withInternalArcs [
+    { source := "transition", target := "Wiring", relation := "consumes" },
+    { source := "transition", target := "BitState", relation := "returns" },
+    { source := "eventualCycle", target := "BitState", relation := "consumes" },
+    { source := "wiringQuotient", target := "observationalQuotient", relation := "consumes" },
+    { source := "wiringQuotient", target := "Wiring", relation := "consumes" }
+  ],
+  (fieldAst .metaMorphoscriptedOrigination [
+    ("ComponentKind", .inductive),
+    ("Placement", .structure),
+    ("Connect", .structure),
+    ("OriginationStep", .inductive),
+    ("TilingFrame", .structure),
+    ("OriginationState", .structure),
+    ("applyOriginationStep", .operation),
+    ("runOriginationPlan", .operation),
+    ("isTiled", .relation),
+    ("DeclarationWindow.valid", .relation)
+  ]).withInternalArcs [
+    { source := "Placement", target := "ComponentKind", relation := "contains-field" },
+    { source := "applyOriginationStep", target := "TilingFrame", relation := "consumes" },
+    { source := "applyOriginationStep", target := "OriginationState", relation := "consumes" },
+    { source := "runOriginationPlan", target := "applyOriginationStep", relation := "consumes" },
+    { source := "isTiled", target := "OriginationState", relation := "consumes" }
   ]
 ]
 
@@ -549,13 +866,13 @@ def semanticRegisterHyperedge : Hyperedge := {
   id := "semantic-registers"
   sources := [{
     field := .hyperlogic
-    nodes := ["entry"]
+    nodes := ["Status", "LogicRelation", "SignModel", "isModel", "interderivable", "strengthOrderHolds", "closesHold"]
     role := "source register: shape, matter, reading"
     classification := .frame
   }]
   targets := [{
     field := .hypermath
-    nodes := ["entry"]
+    nodes := ["FiltrationRung", "FinFormKernel", "DEntry", "abstractedFrom", "reflectionEntry", "derivableIn"]
     role := "target register: substance, syntax, semantics"
     classification := .frame
   }]
@@ -642,7 +959,7 @@ def emergentOrganizationHyperedge : Hyperedge := {
   targets := [
     {
       field := .hyperemergence
-      nodes := ["entry"]
+      nodes := ["Target", "Stabilization", "Candidate", "Verdict", "Reading", "assess"]
       role := "emergent novelty"
       classification := .openClass
     },
@@ -673,13 +990,13 @@ def emergentOrganizationHyperedge : Hyperedge := {
     "reducing the hyperedge to independent pairwise bridges",
     "equating Hyperemergence with Hyperorganization",
     "claiming the selected source nodes are sufficient for either target",
-    "promoting a portal entry into an implementation that its field does not expose"
+    "inferring confirmation from refutation-only candidate assessment"
   ]
   obligations := [
     "Derive field-native maps from each selected source AST into both target accounts.",
     "Construct a substantive coupling in which topological continuity, structure component relations, mechanical rewrites, dynamical paths, and geometric transport commute under independently stated acceptance criteria.",
     "State and test the joint condition under which emergence and organization co-arise.",
-    "Replace portal-only entry selections when Hyperemergence exposes deeper native declarations."
+    "Establish field-native links between pre-stabilization candidate refutation and organized phase protection rules."
   ]
 }
 
@@ -690,13 +1007,13 @@ def realityProbabilityHyperedge : Hyperedge := {
   id := "reality-probability"
   sources := [{
     field := .hyperreality
-    nodes := ["entry"]
+    nodes := ["RealityKind", "controlledBefore", "RealityRegistry", "RealityRegistry.wellShaped", "wellFounded", "suBisimCriterion"]
     role := "reality account"
     classification := .openClass
   }]
   targets := [{
     field := .hyperprobability
-    nodes := ["entry"]
+    nodes := ["Guarantee", "AttractorKind", "FiniteUniverse", "FiniteUniverse.wellShaped", "guarantees", "guaranteeFrom"]
     role := "probability account conditioned on reality"
     classification := .openClass
   }]
@@ -723,13 +1040,596 @@ def realityProbabilityHyperedge : Hyperedge := {
   ]
 }
 
+-- L4DEL: title: The multi-field physical depth and grounding hyperedge
+-- L4DEL: intuition: Geometry, mechanics, dynamics, and organization feed Hyperphysics's depth-tier lattice, governor, and fail-closed evidence boundary without collapsing computational frames into physical confirmation.
+/--
+The open multi-source hyperedge connecting geometric transport, mechanical
+conservation, dynamical transitions, and organizational governance into
+Hyperphysics's depth-tier and grounding-evidence frame.
+-/
+def physicalDepthGroundingHyperedge : Hyperedge := {
+  id := "physical-depth-grounding"
+  sources := [
+    {
+      field := .hypergeometry
+      nodes := ["MetricSpace", "ChartTransition", "transportPath"]
+      role := "geometric metric and chart transport context"
+      classification := .frame
+    },
+    {
+      field := .hypermechanics
+      nodes := ["MechanismState", "RewriteRule", "applyRule", "independent"]
+      role := "exact guarded conservation rules"
+      classification := .frame
+    },
+    {
+      field := .hyperdynamics
+      nodes := ["TransitionSystem", "reachable", "pathLifts"]
+      role := "state transitions and step reachability"
+      classification := .frame
+    },
+    {
+      field := .hyperorganization
+      nodes := ["Phase", "Rule", "protection", "authorityHeight"]
+      role := "bounded authority and escalation governance"
+      classification := .frame
+    }
+  ]
+  targets := [
+    {
+      field := .hyperphysics
+      nodes := ["DepthTier", "AuditRecord", "AuditRecord.honest",
+        "ValidityBounds", "evaluateTierPromotion", "stepHysteresis",
+        "schedulePromotions", "RouteEvidence", "RouteEvidence.admissible",
+        "FaceFluxExchange", "faceFluxRewriteRule", "scaleBalanceConserved"]
+      role := "E0-E8 depth-tier lattice, hysteresis, governor, and fail-closed evidence policy"
+      classification := .frame
+    }
+  ]
+  relation := .application
+  order := .directed
+  status := .declaredOpen
+  mappings := [
+    {
+      source := "geometric transport, conserved rewrites, transition paths, and authority rules"
+      target := "fail-closed depth promotion, hysteresis, bounded QM governance, and route evidence"
+      meaning := "The four structural fields supply the formal vocabulary in which Hyperphysics frames adaptive depth selection and evidence boundaries; this computational frame is realized in universe-sim without claiming physical confirmation."
+    }
+  ]
+  preserves := [
+    "every field's owned internal AST nodes and arcs",
+    "the separation between code verification and independent physical validation",
+    "the provenance distinction between TimeLordRaps/hyperphysics and universe-sim's E0-E8 stack",
+    "fail-closed refusal of invalid observations, proxy grounding claims, and audit overclaims"
+  ]
+  excludes := [
+    "treating universe-sim's computational frame as physical confirmation or FORM closure",
+    "conflating TimeLordRaps/hyperphysics law transport with continuum-to-quantum solvers",
+    "allowing analytical proxy backends to certify physics grounding or convergence",
+    "transporting SI units automatically across domains"
+  ]
+  obligations := [
+    "Maintain automated differential parity between Hyperfields.Fields.Hyperphysics and universe-sim's multiphysics.hyperphysics runtime.",
+    "Establish independent physical validation and atomistic translation paths before promoting E2-E8 past PARTIALLY_IMPLEMENTED_UNVALIDATED.",
+    "Extend the discrete interior-face flux conservation embedding (`faceFluxRewriteRule`) to full boundary-flux and reactive source-term PDE ledgers."
+  ]
+}
+
+-- L4DEL: title: Ordinal-tier grounding hyperedge
+-- L4DEL: intuition: Connects five-valued pre-order discrimination and bounded Cantor normal form ordinals into Hyperprobability guarantees, Metamathethicology stages, and Hyperorganization protection heights.
+/-- Open hyperedge wiring pre-order discrimination and CNF ordinals into guarantee and stage targets. -/
+def ordinalTierGroundingHyperedge : Hyperedge := {
+  id := "ordinal-tier-grounding"
+  sources := [
+    {
+      field := .hyperorder
+      nodes := ["OrderVerdict", "Order", "Order.wellShaped", "compare"]
+      role := "five-valued order verdict without silent totality"
+      classification := .frame
+    },
+    {
+      field := .ordinatics
+      nodes := ["BoundedOrdinal", "add", "mul", "hessenbergAdd", "leftSub", "fundamentalStep"]
+      role := "exact Cantor normal form ordinals below omega^omega"
+      classification := .frame
+    }
+  ]
+  targets := [
+    {
+      field := .hyperprobability
+      nodes := ["Guarantee", "AttractorKind", "guarantees"]
+      role := "ordinal guarantee values omega, omega + k, omega^2, and infinity"
+      classification := .frame
+    },
+    {
+      field := .metamathethicology
+      nodes := ["Judgment", "BridgeRule", "BridgeRule.wellShaped", "closeSpace"]
+      role := "monotone transfinite inference stages >= omega"
+      classification := .frame
+    },
+    {
+      field := .hyperorganization
+      nodes := ["Phase", "protection", "authorityHeight"]
+      role := "cyclic omega authority heights and bounded protection phases"
+      classification := .frame
+    }
+  ]
+  relation := .interpretation
+  order := .directed
+  status := .declaredOpen
+  mappings := [{
+    source := "pre-order verdict and bounded CNF arithmetic"
+    target := "ordinal guarantees, transfinite stages, and authority heights"
+    meaning := "Supplies exact finite-width arithmetic and non-total comparison vocabulary across ordinal-indexed targets without identifying probability exits with logical derivation stages."
+  }]
+  preserves := [
+    "non-commutativity of ordinal addition and multiplication",
+    "separation between incomparable and conflicted verdicts",
+    "cycle-vs-tree barrier at omega"
+  ]
+  excludes := [
+    "silent coercion of arbitrary ordinals past omega^omega",
+    "identifying Markov guarantee ordinals with inference stages"
+  ]
+  obligations := [
+    "Prove shared omega^omega normal form functoriality across guarantee and judgment interpreters."
+  ]
+}
+
+-- L4DEL: title: Spatiotemporal and objective grounding into subject-object linking
+-- L4DEL: intuition: Unruled chaos, adjacent channel slices, strictly increasing time frames, and invariant object presentations constrain subject-object link claims without resolving consciousness out of unknown.
+/-- Open hyperedge feeding Hyperchaos, Hyperspace, Hypertime, and Hyperobjectivity into Hypersubjectivity. -/
+def spatiotemporalPerspectiveHyperedge : Hyperedge := {
+  id := "spatiotemporal-perspective-grounding"
+  sources := [
+    {
+      field := .hyperchaos
+      nodes := ["Standing", "Usage", "Ruling", "Ruling.wellShaped", "defaultRuling"]
+      role := "ruling-gated sense resolution and external acknowledgement"
+      classification := .frame
+    },
+    {
+      field := .hyperspace
+      nodes := ["Channel", "Observation", "Slice", "Slice.wellShaped", "adjacent", "observableFrom"]
+      role := "channel topology separated from linear slice placement"
+      classification := .frame
+    },
+    {
+      field := .hypertime
+      nodes := ["TimeFrame", "TimeFrame.wellShaped", "declaredPrecedes"]
+      role := "strictly increasing advance frames and branching precedence"
+      classification := .frame
+    },
+    {
+      field := .hyperobjectivity
+      nodes := ["CheckStatus", "ObjectPresentation", "ObjectRegistry", "sameObjectCandidate", "checkInvariant"]
+      role := "presentation transport and candidate invariance"
+      classification := .frame
+    }
+  ]
+  targets := [{
+    field := .hypersubjectivity
+    nodes := ["SubjStatus", "SubjectClaim", "ObjectRef", "Perspective", "LinkClaim", "LinkResult", "evaluateLink"]
+    role := "refusable subject-object link keeping consciousnessStatus and objectContinuityStatus unknown"
+    classification := .openClass
+  }]
+  relation := .representation
+  order := .directed
+  status := .declaredOpen
+  mappings := [{
+    source := "unruled chaos, channel adjacency, causal time advance, and transported invariance"
+    target := "explicit perspective link evaluation"
+    meaning := "Constrains subject-object claims by explicit slice, advance, and transport structure while refusing any automatic settlement of phenomenal consciousness or continuous identity."
+  }]
+  preserves := [
+    "fail-closed refusal of unacknowledged external rulings",
+    "channel-vs-placement separation in hyperspace",
+    "consciousnessStatus and objectContinuityStatus fixed at unknown"
+  ]
+  excludes := [
+    "inferring objective identity continuity from subject claims",
+    "normalizing channel adjacency into linear coordinate adjacency"
+  ]
+  obligations := [
+    "Supply independent observational invariants before revising any UNKNOWN status in Hypersubjectivity."
+  ]
+}
+
+-- L4DEL: title: Ethical and electrophysiological combination hyperedge
+-- L4DEL: intuition: Encodes Tyler's declared architecture uniting L2 will foundations in Hyperethics with Hyperphysics frames inside Metamathethicology under mandatory licence gating.
+/-- Open hyperedge capturing `will_electrophysics` dependency on Hyperethics and Hyperphysics. -/
+def ethicalElectrophysicsHyperedge : Hyperedge := {
+  id := "ethical-electrophysics-synthesis"
+  sources := [
+    {
+      field := .hyperethics
+      nodes := ["WillComponent", "WillRole", "roleOf", "temporalChain", "InvariantSource", "WillProfile", "isTrueMoralOperator", "ArchitectRecord", "architectRecordCoherent"]
+      role := "six-component will tensor, 3/2/1 roles, and source-based moral discriminator"
+      classification := .frame
+    },
+    {
+      field := .hyperphysics
+      nodes := ["DepthTier", "Warrant", "LawTransport", "ValidityBounds", "RouteEvidence"]
+      role := "domain-tagged physical transport and validity gating"
+      classification := .frame
+    }
+  ]
+  targets := [{
+    field := .metamathethicology
+    nodes := ["MetaDomain", "Judgment", "BridgeRule", "BridgeRule.wellShaped", "OperationSpace", "closeSpace"]
+    role := "explicit bridge-and-licence gated will electrophysics"
+    classification := .frame
+  }]
+  relation := .application
+  order := .directed
+  status := .declaredOpen
+  mappings := [{
+    source := "six-component will roles plus physical transport bounds"
+    target := "licence-gated cross-domain combination judgment"
+    meaning := "Reads the 3/2/1 state-coefficient-driving structure onto second-order electrical combination terms only inside Metamathethicology when cross-domain bridge licences are explicitly adopted."
+  }]
+  preserves := [
+    "independence of self-representation from self-sourced invariant will",
+    "refusal of unlicenced electrical reading of moral operator status",
+    "ARCH-05 removal of retired metalogic tag from MetaDomain"
+  ]
+  excludes := [
+    "reducing Hyperethics will invariants to capacitance or charge",
+    "automatically licensing physics-to-ethics transport outside an explicit OperationSpace"
+  ]
+  obligations := [
+    "Maintain strict separation between L2 will primitives and combination-field electrical equations."
+  ]
+}
+
+-- L4DEL: title: Non-well-founded set, oracle tower, and reflection hyperedge
+-- L4DEL: intuition: Pairs Aczel AFA bisimulation quotients and oracle tier barriers with Hypermath filtration reflection and Hyperstructure recursive closure.
+/-- Open hyperedge connecting grounded hypersets and hypercalculi to Hypermath reflection and Hyperstructure. -/
+def nonWellFoundedReflectionHyperedge : Hyperedge := {
+  id := "non-well-founded-reflection-tower"
+  sources := [
+    {
+      field := .groundedHypersetTheory
+      nodes := ["APG", "isEmpty", "hasCycles", "isWellFounded", "bisimilar", "canonicalSize"]
+      role := "Accessible Pointed Graphs, cycle detection, and Aczel AFA bisimulation quotients"
+      classification := .frame
+    },
+    {
+      field := .groundedHypercalculi
+      nodes := ["TuringDegree", "TuringDegree.jump", "ComputationalQuery", "TierVerdict", "decideAtTier", "analyzeConclusionLevel", "evalStagesWithinBudget"]
+      role := "strict oracle-level dominance, budgeted evaluation, and conclusion tier lift"
+      classification := .frame
+    }
+  ]
+  targets := [
+    {
+      field := .hypermath
+      nodes := ["FiltrationRung", "FinFormKernel", "DEntry", "abstractedFrom", "reflectionEntry", "derivableIn"]
+      role := "bounded-universe D-entry reflection and derivableIn judgements"
+      classification := .frame
+    },
+    {
+      field := .hyperstructure
+      nodes := ["RecursiveStructure", "RecursiveStructure.wellShaped"]
+      role := "typed recursive closure distinct from dangling references"
+      classification := .frame
+    }
+  ]
+  relation := .interpretation
+  order := .directed
+  status := .declaredOpen
+  mappings := [{
+    source := "AFA bisimulation quotient and strict oracle-tier lifting"
+    target := "stratified D-entry reflection and recursive structure closure"
+    meaning := "Clarifies where cyclic self-inclusion (Quine atom bisimilarity) and diagonal conclusion lifting sit relative to finite D-entry reflection and typed recursive closure."
+  }]
+  preserves := [
+    "bisimilarity of Quine atom and 2-cycle distinct from empty hyperset",
+    "undecidableAtTier refusal whenever oracleLevel <= complexityRank",
+    "explicit boundary between placeholder tokens above tier and actual halting proofs"
+  ]
+  excludes := [
+    "equating hash placeholder verdicts with halting decision procedures",
+    "collapsing non-well-founded APGs into well-founded trees"
+  ]
+  obligations := [
+    "Keep oracle placeholder tokens strictly segregated from certified FORM claims."
+  ]
+}
+
+-- L4DEL: title: Compositional chemistry and conservative physics hyperedge
+-- L4DEL: intuition: Connects witness-preserving finite port composition and conservative rewrites with continuum-to-quantum conservation checks.
+/-- Open hyperedge connecting Hypermechanics, Hyperorder, and Hyperchemistry into Hyperphysics conservation. -/
+def compositionalChemistryHyperedge : Hyperedge := {
+  id := "compositional-chemistry-mechanics"
+  sources := [
+    {
+      field := .hypermechanics
+      nodes := ["MechanismState", "RewriteRule", "applyRule"]
+      role := "exact guarded discrete balance preservation"
+      classification := .frame
+    },
+    {
+      field := .hyperorder
+      nodes := ["OrderVerdict", "Order", "compare"]
+      role := "pre-order conflict and incomparability sensitivity"
+      classification := .frame
+    },
+    {
+      field := .hyperchemistry
+      nodes := ["SatStatus", "PortSpec", "PortRelation", "Wire", "CompositionOutcome", "composePorts"]
+      role := "multiplicity-preserving finite port composition and UNSAT wiring checks"
+      classification := .frame
+    }
+  ]
+  targets := [{
+    field := .hyperphysics
+    nodes := ["FaceFluxExchange", "faceFluxRewriteRule", "scaleBalanceConserved", "ValidityBounds"]
+    role := "conservation ledger and scale-consistency gate"
+    classification := .frame
+  }]
+  relation := .application
+  order := .directed
+  status := .declaredOpen
+  mappings := [{
+    source := "witness-preserving port composition and guarded rewrites"
+    target := "face-flux exchange and scale conservation validation"
+    meaning := "Aligns discrete port-composition multiplicity conservation and guarded state rewrites with Hyperphysics interior face-flux conservation without claiming continuous PDE convergence."
+  }]
+  preserves := [
+    "hidden-wire witness multiplicity rather than deduplicating existential support",
+    "explicit UNSAT reporting on domain-mismatched port wiring",
+    "strict integer scale-balance tolerance checking"
+  ]
+  excludes := [
+    "projecting satisfiable wiring without conserving multiplicities",
+    "promoting finite port satisfiability into quantum convergence confirmation"
+  ]
+  obligations := [
+    "Bind port-level species conservation to continuum source-sink reaction terms under explicit physical units."
+  ]
+}
+
+-- L4DEL: title: Integration contract and execution-order governance hyperedge
+-- L4DEL: intuition: Connects logic, mathematics, and combination inference structures into Hyperstratum's non-FORM bridge validator and Kahn DAG execution sorter.
+/-- Open hyperedge routing field declarations through Hyperstratum integration governance. -/
+def integrationGovernanceHyperedge : Hyperedge := {
+  id := "integration-execution-governance"
+  sources := [
+    {
+      field := .hyperlogic
+      nodes := ["SignModel", "isModel"]
+      role := "model declarations requiring acyclic replay order"
+      classification := .frame
+    },
+    {
+      field := .hypermath
+      nodes := ["FinFormKernel", "DEntry"]
+      role := "recursive mathematical carrier allowed in ontology"
+      classification := .frame
+    },
+    {
+      field := .metamathethicology
+      nodes := ["BridgeRule", "OperationSpace", "OperationSpace.wellShaped"]
+      role := "staged cross-domain bridge rules"
+      classification := .frame
+    }
+  ]
+  targets := [{
+    field := .hyperstratum
+    nodes := ["EpistemicClass", "BridgeRelation", "BridgeContract", "BridgeContract.wellShaped", "ExecutionEdge", "executionOrder"]
+    role := "acyclic execution ordering and target non-FORM integration gate"
+    classification := .frame
+  }]
+  relation := .representation
+  order := .directed
+  status := .declaredOpen
+  mappings := [{
+    source := "field ontologies and bridge rules"
+    target := "Kahn executionOrder DAG check and BridgeContract validator"
+    meaning := "Requires execution schedules to form a finite DAG under lexicographic Kahn sort while allowing referenced ontologies to contain recursive structures, and refuses target FORM certification."
+  }]
+  preserves := [
+    "separation between cyclic ontology allowance and acyclic execution requirement",
+    "fail-closed refusal of targetClass == form in bridge declarations"
+  ]
+  excludes := [
+    "self-certification of correspondence validity via registry schemas",
+    "rejecting recursive mathematical ontologies on execution-DAG grounds"
+  ]
+  obligations := [
+    "Keep Hyperstratum integration-registry schema synchronized with promoted Lean field exports."
+  ]
+}
+
+-- L4DEL: title: Definitional grammar folds across sealed foundations
+-- L4DEL: intuition: Aligns the seven structural roles across Hyperlogic, Hypermath, and Hyperethics inside Hypergrammar without supplying domain occupants or assuming a universal ground.
+/-- Open hyperedge feeding foundational L0 fields into Hypergrammar's signature and fold space. -/
+def definitionalGrammarFoldsHyperedge : Hyperedge := {
+  id := "definitional-grammar-folds"
+  sources := [
+    {
+      field := .hyperlogic
+      nodes := ["Status", "LogicRelation", "SignModel", "isModel"]
+      role := "triangle carrier, turn operation, and period-3 orbit"
+      classification := .frame
+    },
+    {
+      field := .hypermath
+      nodes := ["FiltrationRung", "FinFormKernel", "DEntry"]
+      role := "self-kernel form carrier and period-2 box orbit"
+      classification := .frame
+    },
+    {
+      field := .hyperethics
+      nodes := ["WillComponent", "WillRole", "WillProfile", "isTrueMoralOperator"]
+      role := "creation/will vocabulary checked for role alignment"
+      classification := .frame
+    }
+  ]
+  targets := [{
+    field := .hypergrammar
+    nodes := ["Discipline", "Warrant", "Position", "Orbit", "Signature", "Residue", "Fold", "Fold.residue", "combineWarrant", "noTerminal", "noInitial"]
+    role := "vacant role alignment, orbit period residue, and ground/substrate absence tests"
+    classification := .frame
+  }]
+  relation := .representation
+  order := .directed
+  status := .declaredOpen
+  mappings := [{
+    source := "foundation L0 terms and orbit periods"
+    target := "Signature, Fold.residue, and Warrant combinators"
+    meaning := "Aligns structural roles without importing foundational axioms and records period-2 vs period-3 orbit mismatches explicitly inside Residue."
+  }]
+  preserves := [
+    "vacancy of structural positions without domain occupants",
+    "destruction of warrant across two sequential BORROWED_FORM folds",
+    "absence of terminal ground and initial substrate along derived folds"
+  ]
+  excludes := [
+    "importing hypermath or hyperlogic theorems via role correspondence",
+    "promoting a BORROWED_FORM alignment to a DERIVED theorem transport"
+  ]
+  obligations := [
+    "Keep shared role names separate from theorem equivalence between foundations."
+  ]
+}
+
+-- L4DEL: title: Scientific stack feeding biological organizational comprehension
+-- L4DEL: intuition: Connects physics conservation, dynamical reachability, chemistry port wiring, and organizational phase rules into Hyperbiology's wiring counterexample and observer quotient.
+/-- Open hyperedge representing the Stage 7 Hyperbiology scientific stack without claiming biological life closure. -/
+def biologicalComprehensionStackHyperedge : Hyperedge := {
+  id := "biological-comprehension-stack"
+  sources := [
+    {
+      field := .hyperphysics
+      nodes := ["DepthTier", "FaceFluxExchange", "scaleBalanceConserved", "RouteEvidence"]
+      role := "physical conservation substrate"
+      classification := .frame
+    },
+    {
+      field := .hyperdynamics
+      nodes := ["TransitionSystem", "reachable", "pathLifts"]
+      role := "deterministic state transitions and trajectory reachability"
+      classification := .frame
+    },
+    {
+      field := .hyperchemistry
+      nodes := ["SatStatus", "PortSpec", "PortRelation", "Wire", "CompositionOutcome", "composePorts"]
+      role := "compositional operations of subpart interactions"
+      classification := .frame
+    },
+    {
+      field := .hyperorganization
+      nodes := ["Phase", "Rule", "protection"]
+      role := "organizational protection and cycle classification"
+      classification := .frame
+    }
+  ]
+  targets := [{
+    field := .hyperbiology
+    nodes := ["Wiring", "BitState", "transition", "eventualCycle", "observationalQuotient", "wiringQuotient", "reactionBalanced"]
+    role := "wiring-dependent macroscopic period, coarsest exact observer quotient, and bounded stoichiometry"
+    classification := .openClass
+  }]
+  relation := .application
+  order := .directed
+  status := .declaredOpen
+  mappings := [{
+    source := "conserved subpart composition, dynamics, and organization"
+    target := "comprehensional wiring cycle and observer quotient"
+    meaning := "Exhibits how identical subpart operators yield different macroscopic periods under feedback vs feedforward wiring and coarsen to observer-dependent whole states without defining life."
+  }]
+  preserves := [
+    "observer dependence of coarsest future-preserving quotient blocks",
+    "dependence of Hyperbiology grounding on prior Hyperchemistry composition laws",
+    "exact integer atom and charge neutrality in bounded reaction checks"
+  ]
+  excludes := [
+    "equating finite two-bit quotient blocks with autonomous living organisms",
+    "claiming a grounded hyperbiology layer prior to full hyperchemistry composition"
+  ]
+  obligations := [
+    "Establish a grounded hyperchemistry composition law before attempting any biological closure."
+  ]
+}
+
+-- L4DEL: title: Origination counterfactual grid and chronology frame
+-- L4DEL: intuition: Connects pre-order comparison, reality classification, sempiternal structures, and combination spaces into Meta-Morphoscripted-Origination's bounded tiling witness and non-ranking chronology check.
+/-- Open hyperedge grounding bounded counterfactual tiling and chronological window checks. -/
+def originationCounterfactualFrameHyperedge : Hyperedge := {
+  id := "origination-counterfactual-frame"
+  sources := [
+    {
+      field := .hyperorder
+      nodes := ["OrderVerdict", "Order", "compare"]
+      role := "non-ranking partial precedence comparison"
+      classification := .frame
+    },
+    {
+      field := .hyperreality
+      nodes := ["RealityKind", "controlledBefore", "RealityRegistry"]
+      role := "reality layer and preality presentation framing"
+      classification := .frame
+    },
+    {
+      field := .hyperstructure
+      nodes := ["SempiternalityView", "RecursiveStructure"]
+      role := "sempiternal component and structure bounds"
+      classification := .frame
+    },
+    {
+      field := .metamathethicology
+      nodes := ["MetaDomain", "OperationSpace", "closeSpace"]
+      role := "combination-substrate separation from origination comparison"
+      classification := .frame
+    }
+  ]
+  targets := [{
+    field := .metaMorphoscriptedOrigination
+    nodes := ["ComponentKind", "Placement", "Connect", "OriginationStep", "TilingFrame", "OriginationState", "applyOriginationStep", "runOriginationPlan", "isTiled", "DeclarationWindow.valid"]
+    role := "bounded habitat-device tiling witness and oldest-first non-ranking chronology check"
+    classification := .openClass
+  }]
+  relation := .representation
+  order := .directed
+  status := .declaredOpen
+  mappings := [{
+    source := "partial order, preality channel separation, and bounded configuration checks"
+    target := "replayable tiling construction and chronological declaration checks"
+    meaning := "Captures finite grid placement, token budget accounting, history vs configuration separation, and non-ranking alphabetical tradition lists as an open worktree-backed frame."
+  }]
+  preserves := [
+    "configuration commutation alongside distinct construction history retention",
+    "non-ranking alphabetical tradition checks and oldest-first windows",
+    "explicit boundary between worktree counterfactual toy and public memetic theory"
+  ]
+  excludes := [
+    "claiming physical sempiternality realization or infinite-grid tiling",
+    "inferring historical religious consensus from bounded schema checks"
+  ]
+  obligations := [
+    "Publish and reconcile worktree origination tools with SCOPE.md and PLACEMENT.md before upgrading provenance."
+  ]
+}
+
 -- L4DEL: title: The declared AST-selecting hyperedges
--- L4DEL: intuition: The bridge layer has one explicit collection containing the register, co-emergent organization, and reality-to-probability relations.
+-- L4DEL: intuition: Collects all thirteen declared multi-field AST hyperedges linking all twenty-eight promoted code graphs without promoting any target to FORM.
 /-- Every currently declared AST-selecting hyperedge. -/
 def declaredHyperedges : List Hyperedge := [
   semanticRegisterHyperedge,
   emergentOrganizationHyperedge,
-  realityProbabilityHyperedge
+  realityProbabilityHyperedge,
+  physicalDepthGroundingHyperedge,
+  ordinalTierGroundingHyperedge,
+  spatiotemporalPerspectiveHyperedge,
+  ethicalElectrophysicsHyperedge,
+  nonWellFoundedReflectionHyperedge,
+  compositionalChemistryHyperedge,
+  integrationGovernanceHyperedge,
+  definitionalGrammarFoldsHyperedge,
+  biologicalComprehensionStackHyperedge,
+  originationCounterfactualFrameHyperedge
 ]
 
 -- L4DEL: title: The declared Hyperfields code hypergraph
@@ -744,11 +1644,12 @@ def declaredHypergraph : Hypergraph := {
 ## The checks
 
 These are the finite checks the Lean side makes. They are all `decide`
-proofs over the three declared bridges, so the compiler is the witness.
+proofs over the three declared bridges and the 25-field AST hypergraph, so the
+compiler is the witness.
 
-The recursion depth is raised because the declarations carry long prose
-strings, and `decide` unfolds the string comparisons one character at a
-time.
+The recursion depth is raised because the declarations carry prose strings and
+25 field AST graphs, and `decide` unfolds list/string comparisons directly in
+the kernel.
 -/
 set_option maxRecDepth 4096 in
 section
@@ -803,7 +1704,7 @@ theorem every_bridge_carries_an_obligation :
     declaredBridges.all (fun bridge => !bridge.obligations.isEmpty) = true := by
   decide
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 131072 in
 section
 
 -- L4DEL: title: Every declared field AST is locally sound
@@ -821,6 +1722,30 @@ theorem declared_hypergraph_is_well_shaped :
   decide
 
 end
+
+-- L4DEL: title: Every field AST graph exposes substantive declarations and internal arcs
+-- L4DEL: intuition: Verifies that zero participating hypergraph vertices remain entry-only portal stubs and every field contributes internal AST structure beyond module containment.
+/-- No graph in `declaredFieldAstGraphs` contains an `.entry` node, and all carry internal arcs. -/
+theorem no_hypergraph_vertex_is_entry_only :
+    declaredFieldAstGraphs.all (fun graph =>
+      !(graph.nodes.any (fun node => node.kind == .entry)) &&
+      graph.arcs.length > graph.nodes.length - 1) = true := by
+  decide
+
+-- L4DEL: title: Every graph owner participates in at least one hyperedge
+-- L4DEL: intuition: Guarantees that all twenty-eight field AST graphs actually participate as source or target vertices in `declaredHyperedges`.
+/-- Every owned field AST graph participates in the declared hypergraph. -/
+theorem every_owned_field_graph_participates :
+    declaredFieldAstGraphs.all (fun graph =>
+      declaredHypergraph.fieldParticipates graph.field) = true := by
+  decide
+
+-- L4DEL: title: All twenty-eight catalogued ecosystem fields participate substantively
+-- L4DEL: intuition: Verifies that the complete catalogue of twenty-eight repositories and candidates is represented as substantive non-entry AST graphs in `declaredFieldAstGraphs`.
+/-- All 28 catalogued fields are represented in `declaredFieldAstGraphs`. -/
+theorem all_28_ecosystem_fields_have_substantive_ast_graphs :
+    declaredFieldAstGraphs.length = 28 := by
+  decide
 
 
 -- L4DEL: title: Emergence and organization share one five-source hyperedge
@@ -875,6 +1800,17 @@ theorem all_eight_named_hyperbridge_fields_participate :
     declaredHypergraph.fieldParticipates .hyperemergence = true ∧
     declaredHypergraph.fieldParticipates .hyperprobability = true ∧
     declaredHypergraph.fieldParticipates .hypergeometry = true := by
+  decide
+
+-- L4DEL: title: Hyperphysics participates as a directed four-source target
+-- L4DEL: intuition: Hyperphysics is wired into the code-AST hypergraph as an open frame target fed by geometry, mechanics, dynamics, and organization.
+/-- Hyperphysics participates in the declared hypergraph via the directed `physical-depth-grounding` edge. -/
+theorem hyperphysics_participates_in_hypergraph :
+    declaredHypergraph.fieldParticipates .hyperphysics = true ∧
+    physicalDepthGroundingHyperedge.order = .directed ∧
+    physicalDepthGroundingHyperedge.sources.length = 4 ∧
+    physicalDepthGroundingHyperedge.targets.map (fun endpoint => endpoint.field) =
+      [.hyperphysics] := by
   decide
 
 /-!

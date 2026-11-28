@@ -60,34 +60,37 @@ class TestFieldAstGraphs:
             }
             assert selected <= declared
 
-    def test_portal_only_fields_are_not_invented(self) -> None:
-        for field in (
-            "hyperlogic",
-            "hypermath",
-            "hyperemergence",
-            "hyperreality",
-            "hyperprobability",
-        ):
+    def test_participating_hypergraph_fields_are_not_entry_only(self) -> None:
+        participants = {
+            selection.field
+            for edge in hyperedges()
+            for selection in (*edge.sources, *edge.targets)
+        }
+        assert len(participants) == 28
+        for field in sorted(participants):
             graph = field_ast_graph(field)
             declarations = [
                 node for node in graph.nodes if node.kind is not AstNodeKind.MODULE
             ]
-            assert [(node.id, node.kind) for node in declarations] == [
-                ("entry", AstNodeKind.ENTRY)
-            ]
+            assert declarations
+            assert all(node.kind is not AstNodeKind.ENTRY for node in declarations)
 
     def test_substantive_fields_preserve_internal_ast_relations(self) -> None:
-        for field in (
-            "hypergeometry",
-            "hypertopology",
-            "hyperstructure",
-            "hypermechanics",
-            "hyperdynamics",
-            "hyperorganization",
-        ):
-            graph = field_ast_graph(field)
+        assert len(hypergraph().graphs) == 28
+        for graph in hypergraph().graphs:
             containment_arcs = len(graph.nodes) - 1
             assert len(graph.arcs) > containment_arcs
+
+        physics = field_ast_graph("hyperphysics")
+        assert next(node for node in physics.nodes if node.id == "DepthTier").kind is (
+            AstNodeKind.INDUCTIVE
+        )
+        assert any(
+            arc.source == "evaluateTierPromotion"
+            and arc.target == "DepthTier"
+            and arc.relation == "returns"
+            for arc in physics.arcs
+        )
 
         organization = field_ast_graph("hyperorganization")
         assert next(node for node in organization.nodes if node.id == "Phase").kind is (
@@ -98,6 +101,36 @@ class TestFieldAstGraphs:
             and arc.target == "Phase"
             and arc.relation == "returns"
             for arc in organization.arcs
+        )
+
+        prob = field_ast_graph("hyperprobability")
+        assert next(node for node in prob.nodes if node.id == "Guarantee").kind is (
+            AstNodeKind.INDUCTIVE
+        )
+        assert any(
+            arc.source == "guarantees"
+            and arc.target == "Guarantee"
+            and arc.relation == "returns"
+            for arc in prob.arcs
+        )
+
+        ethics = field_ast_graph("hyperethics")
+        assert next(node for node in ethics.nodes if node.id == "WillProfile").kind is (
+            AstNodeKind.STRUCTURE
+        )
+        assert any(
+            arc.source == "roleOf"
+            and arc.target == "WillRole"
+            and arc.relation == "returns"
+            for arc in ethics.arcs
+        )
+
+        stratum = field_ast_graph("hyperstratum")
+        assert any(
+            arc.source == "executionOrder"
+            and arc.target == "ExecutionEdge"
+            and arc.relation == "consumes"
+            for arc in stratum.arcs
         )
 
     def test_unknown_selected_node_is_refused(self, tmp_path: Path) -> None:
@@ -177,6 +210,58 @@ class TestDeclaredHyperedges:
         assert [selection.field for selection in edge.targets] == [
             "hyperprobability"
         ]
+
+    def test_physical_depth_grounding_hyperedge(self) -> None:
+        edge = edge_by_id("physical-depth-grounding")
+        assert edge.order is Hyperorder.DIRECTED
+        assert edge.status is BridgeStatus.OPEN
+        assert [selection.field for selection in edge.sources] == [
+            "hypergeometry",
+            "hypermechanics",
+            "hyperdynamics",
+            "hyperorganization",
+        ]
+        assert [selection.field for selection in edge.targets] == ["hyperphysics"]
+        assert edge.targets[0].classification is FieldClass.FRAME
+        assert "DepthTier" in edge.targets[0].nodes
+        assert "evaluateTierPromotion" in edge.targets[0].nodes
+        assert "RouteEvidence.admissible" in edge.targets[0].nodes
+
+    def test_ecosystem_synthesis_hyperedges(self) -> None:
+        expected_ids = {
+            "semantic-registers",
+            "emergence-organization",
+            "reality-probability",
+            "physical-depth-grounding",
+            "ordinal-tier-grounding",
+            "spatiotemporal-perspective-grounding",
+            "ethical-electrophysics-synthesis",
+            "non-well-founded-reflection-tower",
+            "compositional-chemistry-mechanics",
+            "integration-execution-governance",
+            "definitional-grammar-folds",
+            "biological-comprehension-stack",
+            "origination-counterfactual-frame",
+        }
+        assert {edge.id for edge in hyperedges()} == expected_ids
+        for edge in hyperedges():
+            assert edge.status is BridgeStatus.OPEN
+            assert all(t.classification is not FieldClass.FORM for t in edge.targets)
+
+        will_electro = edge_by_id("ethical-electrophysics-synthesis")
+        assert [s.field for s in will_electro.sources] == ["hyperethics", "hyperphysics"]
+        assert [t.field for t in will_electro.targets] == ["metamathethicology"]
+
+        afa_tower = edge_by_id("non-well-founded-reflection-tower")
+        assert [s.field for s in afa_tower.sources] == [
+            "grounded-hyperset-theory",
+            "grounded-hypercalculi",
+        ]
+        assert [t.field for t in afa_tower.targets] == ["hypermath", "hyperstructure"]
+
+        govern = edge_by_id("integration-execution-governance")
+        assert [t.field for t in govern.targets] == ["hyperstratum"]
+        assert "executionOrder" in govern.targets[0].nodes
 
 
 class TestLeanHypergraphAgreement:

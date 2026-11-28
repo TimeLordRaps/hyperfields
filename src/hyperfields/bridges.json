@@ -112,15 +112,108 @@
           "kind": "module"
         },
         {
-          "id": "entry",
-          "kind": "entry"
+          "id": "Status",
+          "kind": "inductive"
+        },
+        {
+          "id": "LogicRelation",
+          "kind": "inductive"
+        },
+        {
+          "id": "SignModel",
+          "kind": "structure"
+        },
+        {
+          "id": "SignModel.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "isModel",
+          "kind": "relation"
+        },
+        {
+          "id": "interderivable",
+          "kind": "relation"
+        },
+        {
+          "id": "strengthOrderHolds",
+          "kind": "relation"
+        },
+        {
+          "id": "closesHold",
+          "kind": "relation"
         }
       ],
       "arcs": [
         {
           "source": "Hyperlogic",
-          "target": "entry",
+          "target": "Status",
           "relation": "contains"
+        },
+        {
+          "source": "Hyperlogic",
+          "target": "LogicRelation",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperlogic",
+          "target": "SignModel",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperlogic",
+          "target": "SignModel.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperlogic",
+          "target": "isModel",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperlogic",
+          "target": "interderivable",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperlogic",
+          "target": "strengthOrderHolds",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperlogic",
+          "target": "closesHold",
+          "relation": "contains"
+        },
+        {
+          "source": "SignModel.wellShaped",
+          "target": "SignModel",
+          "relation": "validates"
+        },
+        {
+          "source": "isModel",
+          "target": "SignModel",
+          "relation": "consumes"
+        },
+        {
+          "source": "isModel",
+          "target": "Status",
+          "relation": "returns"
+        },
+        {
+          "source": "interderivable",
+          "target": "SignModel",
+          "relation": "consumes"
+        },
+        {
+          "source": "strengthOrderHolds",
+          "target": "SignModel",
+          "relation": "consumes"
+        },
+        {
+          "source": "closesHold",
+          "target": "SignModel",
+          "relation": "consumes"
         }
       ]
     },
@@ -133,15 +226,112 @@
           "kind": "module"
         },
         {
-          "id": "entry",
-          "kind": "entry"
+          "id": "FiltrationRung",
+          "kind": "inductive"
+        },
+        {
+          "id": "FinFormKernel",
+          "kind": "structure"
+        },
+        {
+          "id": "FinFormKernel.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "DEntry",
+          "kind": "structure"
+        },
+        {
+          "id": "abstractedFrom",
+          "kind": "operation"
+        },
+        {
+          "id": "reflectionEntry",
+          "kind": "operation"
+        },
+        {
+          "id": "derivableIn",
+          "kind": "relation"
+        },
+        {
+          "id": "CompositeState",
+          "kind": "structure"
+        },
+        {
+          "id": "stepComposite",
+          "kind": "operation"
         }
       ],
       "arcs": [
         {
           "source": "Hypermath",
-          "target": "entry",
+          "target": "FiltrationRung",
           "relation": "contains"
+        },
+        {
+          "source": "Hypermath",
+          "target": "FinFormKernel",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermath",
+          "target": "FinFormKernel.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermath",
+          "target": "DEntry",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermath",
+          "target": "abstractedFrom",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermath",
+          "target": "reflectionEntry",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermath",
+          "target": "derivableIn",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermath",
+          "target": "CompositeState",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypermath",
+          "target": "stepComposite",
+          "relation": "contains"
+        },
+        {
+          "source": "FinFormKernel.wellShaped",
+          "target": "FinFormKernel",
+          "relation": "validates"
+        },
+        {
+          "source": "abstractedFrom",
+          "target": "DEntry",
+          "relation": "returns"
+        },
+        {
+          "source": "reflectionEntry",
+          "target": "DEntry",
+          "relation": "returns"
+        },
+        {
+          "source": "derivableIn",
+          "target": "DEntry",
+          "relation": "consumes"
+        },
+        {
+          "source": "stepComposite",
+          "target": "CompositeState",
+          "relation": "consumes"
         }
       ]
     },
@@ -408,15 +598,89 @@
           "kind": "module"
         },
         {
-          "id": "entry",
-          "kind": "entry"
+          "id": "Target",
+          "kind": "inductive"
+        },
+        {
+          "id": "Stabilization",
+          "kind": "structure"
+        },
+        {
+          "id": "Candidate",
+          "kind": "structure"
+        },
+        {
+          "id": "Candidate.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "Verdict",
+          "kind": "inductive"
+        },
+        {
+          "id": "Reading",
+          "kind": "structure"
+        },
+        {
+          "id": "assess",
+          "kind": "operation"
         }
       ],
       "arcs": [
         {
           "source": "Hyperemergence",
-          "target": "entry",
+          "target": "Target",
           "relation": "contains"
+        },
+        {
+          "source": "Hyperemergence",
+          "target": "Stabilization",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperemergence",
+          "target": "Candidate",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperemergence",
+          "target": "Candidate.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperemergence",
+          "target": "Verdict",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperemergence",
+          "target": "Reading",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperemergence",
+          "target": "assess",
+          "relation": "contains"
+        },
+        {
+          "source": "Candidate",
+          "target": "Stabilization",
+          "relation": "contains-field"
+        },
+        {
+          "source": "Candidate.wellShaped",
+          "target": "Candidate",
+          "relation": "validates"
+        },
+        {
+          "source": "assess",
+          "target": "Candidate",
+          "relation": "consumes"
+        },
+        {
+          "source": "assess",
+          "target": "Reading",
+          "relation": "returns"
         }
       ]
     },
@@ -492,15 +756,108 @@
           "kind": "module"
         },
         {
-          "id": "entry",
-          "kind": "entry"
+          "id": "RealityKind",
+          "kind": "inductive"
+        },
+        {
+          "id": "controlledBefore",
+          "kind": "relation"
+        },
+        {
+          "id": "arealityCanSimulate",
+          "kind": "relation"
+        },
+        {
+          "id": "obtainableFromPreality",
+          "kind": "relation"
+        },
+        {
+          "id": "RealityRegistry",
+          "kind": "structure"
+        },
+        {
+          "id": "RealityRegistry.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "wellFounded",
+          "kind": "relation"
+        },
+        {
+          "id": "suBisimCriterion",
+          "kind": "relation"
         }
       ],
       "arcs": [
         {
           "source": "Hyperreality",
-          "target": "entry",
+          "target": "RealityKind",
           "relation": "contains"
+        },
+        {
+          "source": "Hyperreality",
+          "target": "controlledBefore",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperreality",
+          "target": "arealityCanSimulate",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperreality",
+          "target": "obtainableFromPreality",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperreality",
+          "target": "RealityRegistry",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperreality",
+          "target": "RealityRegistry.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperreality",
+          "target": "wellFounded",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperreality",
+          "target": "suBisimCriterion",
+          "relation": "contains"
+        },
+        {
+          "source": "controlledBefore",
+          "target": "RealityKind",
+          "relation": "consumes"
+        },
+        {
+          "source": "arealityCanSimulate",
+          "target": "RealityKind",
+          "relation": "consumes"
+        },
+        {
+          "source": "obtainableFromPreality",
+          "target": "RealityKind",
+          "relation": "consumes"
+        },
+        {
+          "source": "RealityRegistry.wellShaped",
+          "target": "RealityRegistry",
+          "relation": "validates"
+        },
+        {
+          "source": "wellFounded",
+          "target": "RealityRegistry",
+          "relation": "consumes"
+        },
+        {
+          "source": "suBisimCriterion",
+          "target": "RealityRegistry",
+          "relation": "consumes"
         }
       ]
     },
@@ -513,15 +870,1819 @@
           "kind": "module"
         },
         {
-          "id": "entry",
-          "kind": "entry"
+          "id": "Guarantee",
+          "kind": "inductive"
+        },
+        {
+          "id": "AttractorKind",
+          "kind": "inductive"
+        },
+        {
+          "id": "FiniteUniverse",
+          "kind": "structure"
+        },
+        {
+          "id": "FiniteUniverse.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "closedClasses",
+          "kind": "operation"
+        },
+        {
+          "id": "nextLevelSucc",
+          "kind": "operation"
+        },
+        {
+          "id": "guarantees",
+          "kind": "operation"
+        },
+        {
+          "id": "guaranteeFrom",
+          "kind": "operation"
         }
       ],
       "arcs": [
         {
           "source": "Hyperprobability",
-          "target": "entry",
+          "target": "Guarantee",
           "relation": "contains"
+        },
+        {
+          "source": "Hyperprobability",
+          "target": "AttractorKind",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperprobability",
+          "target": "FiniteUniverse",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperprobability",
+          "target": "FiniteUniverse.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperprobability",
+          "target": "closedClasses",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperprobability",
+          "target": "nextLevelSucc",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperprobability",
+          "target": "guarantees",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperprobability",
+          "target": "guaranteeFrom",
+          "relation": "contains"
+        },
+        {
+          "source": "FiniteUniverse.wellShaped",
+          "target": "FiniteUniverse",
+          "relation": "validates"
+        },
+        {
+          "source": "closedClasses",
+          "target": "FiniteUniverse",
+          "relation": "consumes"
+        },
+        {
+          "source": "guarantees",
+          "target": "FiniteUniverse",
+          "relation": "consumes"
+        },
+        {
+          "source": "guarantees",
+          "target": "Guarantee",
+          "relation": "returns"
+        },
+        {
+          "source": "guaranteeFrom",
+          "target": "Guarantee",
+          "relation": "returns"
+        }
+      ]
+    },
+    {
+      "field": "hyperphysics",
+      "module": "Hyperfields.Fields.Hyperphysics",
+      "nodes": [
+        {
+          "id": "Hyperphysics",
+          "kind": "module"
+        },
+        {
+          "id": "Warrant",
+          "kind": "inductive"
+        },
+        {
+          "id": "LawTransport",
+          "kind": "structure"
+        },
+        {
+          "id": "LawTransport.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "DepthTier",
+          "kind": "inductive"
+        },
+        {
+          "id": "AuditRecord",
+          "kind": "structure"
+        },
+        {
+          "id": "AuditRecord.honest",
+          "kind": "relation"
+        },
+        {
+          "id": "ValidityBounds",
+          "kind": "structure"
+        },
+        {
+          "id": "evaluateTierPromotion",
+          "kind": "operation"
+        },
+        {
+          "id": "stepHysteresis",
+          "kind": "operation"
+        },
+        {
+          "id": "schedulePromotions",
+          "kind": "operation"
+        },
+        {
+          "id": "RouteEvidence",
+          "kind": "structure"
+        },
+        {
+          "id": "RouteEvidence.admissible",
+          "kind": "relation"
+        },
+        {
+          "id": "FaceFluxExchange",
+          "kind": "structure"
+        },
+        {
+          "id": "faceFluxRewriteRule",
+          "kind": "operation"
+        },
+        {
+          "id": "scaleBalanceConserved",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperphysics",
+          "target": "Warrant",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "LawTransport",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "LawTransport.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "DepthTier",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "AuditRecord",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "AuditRecord.honest",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "ValidityBounds",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "evaluateTierPromotion",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "stepHysteresis",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "schedulePromotions",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "RouteEvidence",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "RouteEvidence.admissible",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "FaceFluxExchange",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "faceFluxRewriteRule",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperphysics",
+          "target": "scaleBalanceConserved",
+          "relation": "contains"
+        },
+        {
+          "source": "LawTransport",
+          "target": "Warrant",
+          "relation": "contains-field"
+        },
+        {
+          "source": "LawTransport.wellShaped",
+          "target": "LawTransport",
+          "relation": "validates"
+        },
+        {
+          "source": "AuditRecord.honest",
+          "target": "AuditRecord",
+          "relation": "validates"
+        },
+        {
+          "source": "evaluateTierPromotion",
+          "target": "ValidityBounds",
+          "relation": "consumes"
+        },
+        {
+          "source": "evaluateTierPromotion",
+          "target": "DepthTier",
+          "relation": "returns"
+        },
+        {
+          "source": "stepHysteresis",
+          "target": "DepthTier",
+          "relation": "consumes"
+        },
+        {
+          "source": "schedulePromotions",
+          "target": "DepthTier",
+          "relation": "consumes"
+        },
+        {
+          "source": "RouteEvidence.admissible",
+          "target": "RouteEvidence",
+          "relation": "validates"
+        },
+        {
+          "source": "faceFluxRewriteRule",
+          "target": "FaceFluxExchange",
+          "relation": "consumes"
+        }
+      ]
+    },
+    {
+      "field": "ordinatics",
+      "module": "Hyperfields.Fields.Ordinatics",
+      "nodes": [
+        {
+          "id": "Ordinatics",
+          "kind": "module"
+        },
+        {
+          "id": "BoundedOrdinal",
+          "kind": "structure"
+        },
+        {
+          "id": "normalize",
+          "kind": "operation"
+        },
+        {
+          "id": "isLimit",
+          "kind": "relation"
+        },
+        {
+          "id": "lt",
+          "kind": "relation"
+        },
+        {
+          "id": "add",
+          "kind": "operation"
+        },
+        {
+          "id": "mul",
+          "kind": "operation"
+        },
+        {
+          "id": "hessenbergAdd",
+          "kind": "operation"
+        },
+        {
+          "id": "hessenbergMul",
+          "kind": "operation"
+        },
+        {
+          "id": "leftSub",
+          "kind": "operation"
+        },
+        {
+          "id": "fundamentalStep",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Ordinatics",
+          "target": "BoundedOrdinal",
+          "relation": "contains"
+        },
+        {
+          "source": "Ordinatics",
+          "target": "normalize",
+          "relation": "contains"
+        },
+        {
+          "source": "Ordinatics",
+          "target": "isLimit",
+          "relation": "contains"
+        },
+        {
+          "source": "Ordinatics",
+          "target": "lt",
+          "relation": "contains"
+        },
+        {
+          "source": "Ordinatics",
+          "target": "add",
+          "relation": "contains"
+        },
+        {
+          "source": "Ordinatics",
+          "target": "mul",
+          "relation": "contains"
+        },
+        {
+          "source": "Ordinatics",
+          "target": "hessenbergAdd",
+          "relation": "contains"
+        },
+        {
+          "source": "Ordinatics",
+          "target": "hessenbergMul",
+          "relation": "contains"
+        },
+        {
+          "source": "Ordinatics",
+          "target": "leftSub",
+          "relation": "contains"
+        },
+        {
+          "source": "Ordinatics",
+          "target": "fundamentalStep",
+          "relation": "contains"
+        },
+        {
+          "source": "normalize",
+          "target": "BoundedOrdinal",
+          "relation": "returns"
+        },
+        {
+          "source": "isLimit",
+          "target": "BoundedOrdinal",
+          "relation": "consumes"
+        },
+        {
+          "source": "add",
+          "target": "BoundedOrdinal",
+          "relation": "returns"
+        },
+        {
+          "source": "hessenbergAdd",
+          "target": "BoundedOrdinal",
+          "relation": "returns"
+        },
+        {
+          "source": "leftSub",
+          "target": "BoundedOrdinal",
+          "relation": "returns"
+        },
+        {
+          "source": "fundamentalStep",
+          "target": "BoundedOrdinal",
+          "relation": "returns"
+        }
+      ]
+    },
+    {
+      "field": "hyperorder",
+      "module": "Hyperfields.Fields.Hyperorder",
+      "nodes": [
+        {
+          "id": "Hyperorder",
+          "kind": "module"
+        },
+        {
+          "id": "OrderVerdict",
+          "kind": "inductive"
+        },
+        {
+          "id": "Order",
+          "kind": "structure"
+        },
+        {
+          "id": "Order.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "compare",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperorder",
+          "target": "OrderVerdict",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperorder",
+          "target": "Order",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperorder",
+          "target": "Order.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperorder",
+          "target": "compare",
+          "relation": "contains"
+        },
+        {
+          "source": "Order.wellShaped",
+          "target": "Order",
+          "relation": "validates"
+        },
+        {
+          "source": "compare",
+          "target": "Order",
+          "relation": "consumes"
+        },
+        {
+          "source": "compare",
+          "target": "OrderVerdict",
+          "relation": "returns"
+        }
+      ]
+    },
+    {
+      "field": "hyperchaos",
+      "module": "Hyperfields.Fields.Hyperchaos",
+      "nodes": [
+        {
+          "id": "Hyperchaos",
+          "kind": "module"
+        },
+        {
+          "id": "Standing",
+          "kind": "inductive"
+        },
+        {
+          "id": "Usage",
+          "kind": "structure"
+        },
+        {
+          "id": "Ruling",
+          "kind": "structure"
+        },
+        {
+          "id": "Ruling.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "defaultRuling",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperchaos",
+          "target": "Standing",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchaos",
+          "target": "Usage",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchaos",
+          "target": "Ruling",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchaos",
+          "target": "Ruling.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchaos",
+          "target": "defaultRuling",
+          "relation": "contains"
+        },
+        {
+          "source": "Ruling.wellShaped",
+          "target": "Ruling",
+          "relation": "validates"
+        },
+        {
+          "source": "defaultRuling",
+          "target": "Ruling",
+          "relation": "returns"
+        }
+      ]
+    },
+    {
+      "field": "hyperspace",
+      "module": "Hyperfields.Fields.Hyperspace",
+      "nodes": [
+        {
+          "id": "Hyperspace",
+          "kind": "module"
+        },
+        {
+          "id": "Channel",
+          "kind": "structure"
+        },
+        {
+          "id": "Observation",
+          "kind": "structure"
+        },
+        {
+          "id": "Slice",
+          "kind": "structure"
+        },
+        {
+          "id": "Slice.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "adjacent",
+          "kind": "relation"
+        },
+        {
+          "id": "observableFrom",
+          "kind": "relation"
+        },
+        {
+          "id": "observedFrom",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperspace",
+          "target": "Channel",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperspace",
+          "target": "Observation",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperspace",
+          "target": "Slice",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperspace",
+          "target": "Slice.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperspace",
+          "target": "adjacent",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperspace",
+          "target": "observableFrom",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperspace",
+          "target": "observedFrom",
+          "relation": "contains"
+        },
+        {
+          "source": "Slice.wellShaped",
+          "target": "Slice",
+          "relation": "validates"
+        },
+        {
+          "source": "adjacent",
+          "target": "Slice",
+          "relation": "consumes"
+        },
+        {
+          "source": "observableFrom",
+          "target": "Channel",
+          "relation": "consumes"
+        },
+        {
+          "source": "observedFrom",
+          "target": "Observation",
+          "relation": "consumes"
+        }
+      ]
+    },
+    {
+      "field": "hypertime",
+      "module": "Hyperfields.Fields.Hypertime",
+      "nodes": [
+        {
+          "id": "Hypertime",
+          "kind": "module"
+        },
+        {
+          "id": "TimeFrame",
+          "kind": "structure"
+        },
+        {
+          "id": "TimeFrame.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "declaredPrecedes",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hypertime",
+          "target": "TimeFrame",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypertime",
+          "target": "TimeFrame.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypertime",
+          "target": "declaredPrecedes",
+          "relation": "contains"
+        },
+        {
+          "source": "TimeFrame.wellShaped",
+          "target": "TimeFrame",
+          "relation": "validates"
+        },
+        {
+          "source": "declaredPrecedes",
+          "target": "TimeFrame",
+          "relation": "consumes"
+        }
+      ]
+    },
+    {
+      "field": "hyperchemistry",
+      "module": "Hyperfields.Fields.Hyperchemistry",
+      "nodes": [
+        {
+          "id": "Hyperchemistry",
+          "kind": "module"
+        },
+        {
+          "id": "SatStatus",
+          "kind": "inductive"
+        },
+        {
+          "id": "PortSpec",
+          "kind": "structure"
+        },
+        {
+          "id": "PortRelation",
+          "kind": "structure"
+        },
+        {
+          "id": "PortRelation.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "Wire",
+          "kind": "structure"
+        },
+        {
+          "id": "CompositionOutcome",
+          "kind": "structure"
+        },
+        {
+          "id": "composePorts",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperchemistry",
+          "target": "SatStatus",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchemistry",
+          "target": "PortSpec",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchemistry",
+          "target": "PortRelation",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchemistry",
+          "target": "PortRelation.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchemistry",
+          "target": "Wire",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchemistry",
+          "target": "CompositionOutcome",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperchemistry",
+          "target": "composePorts",
+          "relation": "contains"
+        },
+        {
+          "source": "PortRelation.wellShaped",
+          "target": "PortRelation",
+          "relation": "validates"
+        },
+        {
+          "source": "composePorts",
+          "target": "PortRelation",
+          "relation": "consumes"
+        },
+        {
+          "source": "composePorts",
+          "target": "CompositionOutcome",
+          "relation": "returns"
+        },
+        {
+          "source": "CompositionOutcome",
+          "target": "SatStatus",
+          "relation": "contains-field"
+        }
+      ]
+    },
+    {
+      "field": "hyperobjectivity",
+      "module": "Hyperfields.Fields.Hyperobjectivity",
+      "nodes": [
+        {
+          "id": "Hyperobjectivity",
+          "kind": "module"
+        },
+        {
+          "id": "CheckStatus",
+          "kind": "inductive"
+        },
+        {
+          "id": "ObjectPresentation",
+          "kind": "structure"
+        },
+        {
+          "id": "PresentationTransport",
+          "kind": "structure"
+        },
+        {
+          "id": "ObjectRegistry",
+          "kind": "structure"
+        },
+        {
+          "id": "ObjectRegistry.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "sameObjectCandidate",
+          "kind": "relation"
+        },
+        {
+          "id": "checkInvariant",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperobjectivity",
+          "target": "CheckStatus",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperobjectivity",
+          "target": "ObjectPresentation",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperobjectivity",
+          "target": "PresentationTransport",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperobjectivity",
+          "target": "ObjectRegistry",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperobjectivity",
+          "target": "ObjectRegistry.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperobjectivity",
+          "target": "sameObjectCandidate",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperobjectivity",
+          "target": "checkInvariant",
+          "relation": "contains"
+        },
+        {
+          "source": "ObjectRegistry.wellShaped",
+          "target": "ObjectRegistry",
+          "relation": "validates"
+        },
+        {
+          "source": "sameObjectCandidate",
+          "target": "ObjectRegistry",
+          "relation": "consumes"
+        },
+        {
+          "source": "checkInvariant",
+          "target": "CheckStatus",
+          "relation": "returns"
+        }
+      ]
+    },
+    {
+      "field": "hypersubjectivity",
+      "module": "Hyperfields.Fields.Hypersubjectivity",
+      "nodes": [
+        {
+          "id": "Hypersubjectivity",
+          "kind": "module"
+        },
+        {
+          "id": "SubjStatus",
+          "kind": "inductive"
+        },
+        {
+          "id": "SubjectClaim",
+          "kind": "structure"
+        },
+        {
+          "id": "ObjectRef",
+          "kind": "structure"
+        },
+        {
+          "id": "Perspective",
+          "kind": "structure"
+        },
+        {
+          "id": "LinkClaim",
+          "kind": "structure"
+        },
+        {
+          "id": "LinkResult",
+          "kind": "structure"
+        },
+        {
+          "id": "evaluateLink",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hypersubjectivity",
+          "target": "SubjStatus",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypersubjectivity",
+          "target": "SubjectClaim",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypersubjectivity",
+          "target": "ObjectRef",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypersubjectivity",
+          "target": "Perspective",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypersubjectivity",
+          "target": "LinkClaim",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypersubjectivity",
+          "target": "LinkResult",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypersubjectivity",
+          "target": "evaluateLink",
+          "relation": "contains"
+        },
+        {
+          "source": "evaluateLink",
+          "target": "LinkClaim",
+          "relation": "consumes"
+        },
+        {
+          "source": "evaluateLink",
+          "target": "LinkResult",
+          "relation": "returns"
+        },
+        {
+          "source": "LinkResult",
+          "target": "SubjStatus",
+          "relation": "contains-field"
+        }
+      ]
+    },
+    {
+      "field": "hyperethics",
+      "module": "Hyperfields.Fields.Hyperethics",
+      "nodes": [
+        {
+          "id": "Hyperethics",
+          "kind": "module"
+        },
+        {
+          "id": "WillComponent",
+          "kind": "inductive"
+        },
+        {
+          "id": "WillRole",
+          "kind": "inductive"
+        },
+        {
+          "id": "roleOf",
+          "kind": "operation"
+        },
+        {
+          "id": "temporalChain",
+          "kind": "operation"
+        },
+        {
+          "id": "InvariantSource",
+          "kind": "inductive"
+        },
+        {
+          "id": "WillProfile",
+          "kind": "structure"
+        },
+        {
+          "id": "isTrueMoralOperator",
+          "kind": "relation"
+        },
+        {
+          "id": "ArchitectRecord",
+          "kind": "structure"
+        },
+        {
+          "id": "architectRecordCoherent",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperethics",
+          "target": "WillComponent",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperethics",
+          "target": "WillRole",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperethics",
+          "target": "roleOf",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperethics",
+          "target": "temporalChain",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperethics",
+          "target": "InvariantSource",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperethics",
+          "target": "WillProfile",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperethics",
+          "target": "isTrueMoralOperator",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperethics",
+          "target": "ArchitectRecord",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperethics",
+          "target": "architectRecordCoherent",
+          "relation": "contains"
+        },
+        {
+          "source": "roleOf",
+          "target": "WillComponent",
+          "relation": "consumes"
+        },
+        {
+          "source": "roleOf",
+          "target": "WillRole",
+          "relation": "returns"
+        },
+        {
+          "source": "isTrueMoralOperator",
+          "target": "WillProfile",
+          "relation": "consumes"
+        },
+        {
+          "source": "architectRecordCoherent",
+          "target": "ArchitectRecord",
+          "relation": "validates"
+        }
+      ]
+    },
+    {
+      "field": "metamathethicology",
+      "module": "Hyperfields.Fields.Metamathethicology",
+      "nodes": [
+        {
+          "id": "Metamathethicology",
+          "kind": "module"
+        },
+        {
+          "id": "MetaDomain",
+          "kind": "inductive"
+        },
+        {
+          "id": "Judgment",
+          "kind": "structure"
+        },
+        {
+          "id": "BridgeRule",
+          "kind": "structure"
+        },
+        {
+          "id": "BridgeRule.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "OperationSpace",
+          "kind": "structure"
+        },
+        {
+          "id": "OperationSpace.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "closeSpace",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Metamathethicology",
+          "target": "MetaDomain",
+          "relation": "contains"
+        },
+        {
+          "source": "Metamathethicology",
+          "target": "Judgment",
+          "relation": "contains"
+        },
+        {
+          "source": "Metamathethicology",
+          "target": "BridgeRule",
+          "relation": "contains"
+        },
+        {
+          "source": "Metamathethicology",
+          "target": "BridgeRule.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Metamathethicology",
+          "target": "OperationSpace",
+          "relation": "contains"
+        },
+        {
+          "source": "Metamathethicology",
+          "target": "OperationSpace.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Metamathethicology",
+          "target": "closeSpace",
+          "relation": "contains"
+        },
+        {
+          "source": "BridgeRule.wellShaped",
+          "target": "BridgeRule",
+          "relation": "validates"
+        },
+        {
+          "source": "OperationSpace.wellShaped",
+          "target": "OperationSpace",
+          "relation": "validates"
+        },
+        {
+          "source": "closeSpace",
+          "target": "OperationSpace",
+          "relation": "consumes"
+        },
+        {
+          "source": "Judgment",
+          "target": "MetaDomain",
+          "relation": "contains-field"
+        }
+      ]
+    },
+    {
+      "field": "hyperstratum",
+      "module": "Hyperfields.Fields.Hyperstratum",
+      "nodes": [
+        {
+          "id": "Hyperstratum",
+          "kind": "module"
+        },
+        {
+          "id": "EpistemicClass",
+          "kind": "inductive"
+        },
+        {
+          "id": "BridgeRelation",
+          "kind": "inductive"
+        },
+        {
+          "id": "BridgeContract",
+          "kind": "structure"
+        },
+        {
+          "id": "BridgeContract.wellShaped",
+          "kind": "relation"
+        },
+        {
+          "id": "ExecutionEdge",
+          "kind": "structure"
+        },
+        {
+          "id": "executionOrder",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperstratum",
+          "target": "EpistemicClass",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperstratum",
+          "target": "BridgeRelation",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperstratum",
+          "target": "BridgeContract",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperstratum",
+          "target": "BridgeContract.wellShaped",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperstratum",
+          "target": "ExecutionEdge",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperstratum",
+          "target": "executionOrder",
+          "relation": "contains"
+        },
+        {
+          "source": "BridgeContract.wellShaped",
+          "target": "BridgeContract",
+          "relation": "validates"
+        },
+        {
+          "source": "executionOrder",
+          "target": "ExecutionEdge",
+          "relation": "consumes"
+        },
+        {
+          "source": "BridgeContract",
+          "target": "EpistemicClass",
+          "relation": "contains-field"
+        }
+      ]
+    },
+    {
+      "field": "grounded-hyperset-theory",
+      "module": "Hyperfields.Fields.GroundedHypersetTheory",
+      "nodes": [
+        {
+          "id": "GroundedHypersetTheory",
+          "kind": "module"
+        },
+        {
+          "id": "APG",
+          "kind": "structure"
+        },
+        {
+          "id": "isEmpty",
+          "kind": "relation"
+        },
+        {
+          "id": "hasCycles",
+          "kind": "relation"
+        },
+        {
+          "id": "isWellFounded",
+          "kind": "relation"
+        },
+        {
+          "id": "bisimilar",
+          "kind": "relation"
+        },
+        {
+          "id": "canonicalSize",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "GroundedHypersetTheory",
+          "target": "APG",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypersetTheory",
+          "target": "isEmpty",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypersetTheory",
+          "target": "hasCycles",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypersetTheory",
+          "target": "isWellFounded",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypersetTheory",
+          "target": "bisimilar",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypersetTheory",
+          "target": "canonicalSize",
+          "relation": "contains"
+        },
+        {
+          "source": "isEmpty",
+          "target": "APG",
+          "relation": "consumes"
+        },
+        {
+          "source": "hasCycles",
+          "target": "APG",
+          "relation": "consumes"
+        },
+        {
+          "source": "isWellFounded",
+          "target": "APG",
+          "relation": "consumes"
+        },
+        {
+          "source": "bisimilar",
+          "target": "APG",
+          "relation": "compares"
+        },
+        {
+          "source": "canonicalSize",
+          "target": "APG",
+          "relation": "consumes"
+        }
+      ]
+    },
+    {
+      "field": "grounded-hypercalculi",
+      "module": "Hyperfields.Fields.GroundedHypercalculi",
+      "nodes": [
+        {
+          "id": "GroundedHypercalculi",
+          "kind": "module"
+        },
+        {
+          "id": "TuringDegree",
+          "kind": "structure"
+        },
+        {
+          "id": "TuringDegree.jump",
+          "kind": "operation"
+        },
+        {
+          "id": "ComputationalQuery",
+          "kind": "structure"
+        },
+        {
+          "id": "TierVerdict",
+          "kind": "inductive"
+        },
+        {
+          "id": "decideAtTier",
+          "kind": "operation"
+        },
+        {
+          "id": "analyzeConclusionLevel",
+          "kind": "operation"
+        },
+        {
+          "id": "evalStagesWithinBudget",
+          "kind": "operation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "GroundedHypercalculi",
+          "target": "TuringDegree",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypercalculi",
+          "target": "TuringDegree.jump",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypercalculi",
+          "target": "ComputationalQuery",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypercalculi",
+          "target": "TierVerdict",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypercalculi",
+          "target": "decideAtTier",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypercalculi",
+          "target": "analyzeConclusionLevel",
+          "relation": "contains"
+        },
+        {
+          "source": "GroundedHypercalculi",
+          "target": "evalStagesWithinBudget",
+          "relation": "contains"
+        },
+        {
+          "source": "TuringDegree.jump",
+          "target": "TuringDegree",
+          "relation": "returns"
+        },
+        {
+          "source": "decideAtTier",
+          "target": "ComputationalQuery",
+          "relation": "consumes"
+        },
+        {
+          "source": "decideAtTier",
+          "target": "TierVerdict",
+          "relation": "returns"
+        },
+        {
+          "source": "analyzeConclusionLevel",
+          "target": "TierVerdict",
+          "relation": "returns"
+        }
+      ]
+    },
+    {
+      "field": "hypergrammar",
+      "module": "Hyperfields.Fields.Hypergrammar",
+      "nodes": [
+        {
+          "id": "Hypergrammar",
+          "kind": "module"
+        },
+        {
+          "id": "Discipline",
+          "kind": "inductive"
+        },
+        {
+          "id": "Warrant",
+          "kind": "inductive"
+        },
+        {
+          "id": "Position",
+          "kind": "structure"
+        },
+        {
+          "id": "Orbit",
+          "kind": "structure"
+        },
+        {
+          "id": "Signature",
+          "kind": "structure"
+        },
+        {
+          "id": "Residue",
+          "kind": "structure"
+        },
+        {
+          "id": "Fold",
+          "kind": "structure"
+        },
+        {
+          "id": "Fold.residue",
+          "kind": "operation"
+        },
+        {
+          "id": "combineWarrant",
+          "kind": "operation"
+        },
+        {
+          "id": "noTerminal",
+          "kind": "relation"
+        },
+        {
+          "id": "noInitial",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hypergrammar",
+          "target": "Discipline",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "Warrant",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "Position",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "Orbit",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "Signature",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "Residue",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "Fold",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "Fold.residue",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "combineWarrant",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "noTerminal",
+          "relation": "contains"
+        },
+        {
+          "source": "Hypergrammar",
+          "target": "noInitial",
+          "relation": "contains"
+        },
+        {
+          "source": "Fold",
+          "target": "Signature",
+          "relation": "contains-field"
+        },
+        {
+          "source": "Fold.residue",
+          "target": "Fold",
+          "relation": "consumes"
+        },
+        {
+          "source": "Fold.residue",
+          "target": "Residue",
+          "relation": "returns"
+        },
+        {
+          "source": "combineWarrant",
+          "target": "Warrant",
+          "relation": "consumes"
+        },
+        {
+          "source": "noTerminal",
+          "target": "Signature",
+          "relation": "consumes"
+        },
+        {
+          "source": "noInitial",
+          "target": "Signature",
+          "relation": "consumes"
+        }
+      ]
+    },
+    {
+      "field": "hyperbiology",
+      "module": "Hyperfields.Fields.Hyperbiology",
+      "nodes": [
+        {
+          "id": "Hyperbiology",
+          "kind": "module"
+        },
+        {
+          "id": "Wiring",
+          "kind": "inductive"
+        },
+        {
+          "id": "BitState",
+          "kind": "structure"
+        },
+        {
+          "id": "transition",
+          "kind": "operation"
+        },
+        {
+          "id": "eventualCycle",
+          "kind": "operation"
+        },
+        {
+          "id": "observationalQuotient",
+          "kind": "operation"
+        },
+        {
+          "id": "wiringQuotient",
+          "kind": "operation"
+        },
+        {
+          "id": "reactionBalanced",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "Hyperbiology",
+          "target": "Wiring",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperbiology",
+          "target": "BitState",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperbiology",
+          "target": "transition",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperbiology",
+          "target": "eventualCycle",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperbiology",
+          "target": "observationalQuotient",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperbiology",
+          "target": "wiringQuotient",
+          "relation": "contains"
+        },
+        {
+          "source": "Hyperbiology",
+          "target": "reactionBalanced",
+          "relation": "contains"
+        },
+        {
+          "source": "transition",
+          "target": "Wiring",
+          "relation": "consumes"
+        },
+        {
+          "source": "transition",
+          "target": "BitState",
+          "relation": "returns"
+        },
+        {
+          "source": "eventualCycle",
+          "target": "BitState",
+          "relation": "consumes"
+        },
+        {
+          "source": "wiringQuotient",
+          "target": "observationalQuotient",
+          "relation": "consumes"
+        },
+        {
+          "source": "wiringQuotient",
+          "target": "Wiring",
+          "relation": "consumes"
+        }
+      ]
+    },
+    {
+      "field": "meta-morphoscripted-origination",
+      "module": "Hyperfields.Fields.MetaMorphoscriptedOrigination",
+      "nodes": [
+        {
+          "id": "MetaMorphoscriptedOrigination",
+          "kind": "module"
+        },
+        {
+          "id": "ComponentKind",
+          "kind": "inductive"
+        },
+        {
+          "id": "Placement",
+          "kind": "structure"
+        },
+        {
+          "id": "Connect",
+          "kind": "structure"
+        },
+        {
+          "id": "OriginationStep",
+          "kind": "inductive"
+        },
+        {
+          "id": "TilingFrame",
+          "kind": "structure"
+        },
+        {
+          "id": "OriginationState",
+          "kind": "structure"
+        },
+        {
+          "id": "applyOriginationStep",
+          "kind": "operation"
+        },
+        {
+          "id": "runOriginationPlan",
+          "kind": "operation"
+        },
+        {
+          "id": "isTiled",
+          "kind": "relation"
+        },
+        {
+          "id": "DeclarationWindow.valid",
+          "kind": "relation"
+        }
+      ],
+      "arcs": [
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "ComponentKind",
+          "relation": "contains"
+        },
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "Placement",
+          "relation": "contains"
+        },
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "Connect",
+          "relation": "contains"
+        },
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "OriginationStep",
+          "relation": "contains"
+        },
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "TilingFrame",
+          "relation": "contains"
+        },
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "OriginationState",
+          "relation": "contains"
+        },
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "applyOriginationStep",
+          "relation": "contains"
+        },
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "runOriginationPlan",
+          "relation": "contains"
+        },
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "isTiled",
+          "relation": "contains"
+        },
+        {
+          "source": "MetaMorphoscriptedOrigination",
+          "target": "DeclarationWindow.valid",
+          "relation": "contains"
+        },
+        {
+          "source": "Placement",
+          "target": "ComponentKind",
+          "relation": "contains-field"
+        },
+        {
+          "source": "applyOriginationStep",
+          "target": "TilingFrame",
+          "relation": "consumes"
+        },
+        {
+          "source": "applyOriginationStep",
+          "target": "OriginationState",
+          "relation": "consumes"
+        },
+        {
+          "source": "runOriginationPlan",
+          "target": "applyOriginationStep",
+          "relation": "consumes"
+        },
+        {
+          "source": "isTiled",
+          "target": "OriginationState",
+          "relation": "consumes"
         }
       ]
     }
@@ -533,7 +2694,13 @@
         {
           "field": "hyperlogic",
           "nodes": [
-            "entry"
+            "Status",
+            "LogicRelation",
+            "SignModel",
+            "isModel",
+            "interderivable",
+            "strengthOrderHolds",
+            "closesHold"
           ],
           "role": "source register: shape, matter, reading",
           "classification": "FRAME"
@@ -543,7 +2710,12 @@
         {
           "field": "hypermath",
           "nodes": [
-            "entry"
+            "FiltrationRung",
+            "FinFormKernel",
+            "DEntry",
+            "abstractedFrom",
+            "reflectionEntry",
+            "derivableIn"
           ],
           "role": "target register: substance, syntax, semantics",
           "classification": "FRAME"
@@ -642,7 +2814,12 @@
         {
           "field": "hyperemergence",
           "nodes": [
-            "entry"
+            "Target",
+            "Stabilization",
+            "Candidate",
+            "Verdict",
+            "Reading",
+            "assess"
           ],
           "role": "emergent novelty",
           "classification": "OPEN"
@@ -679,13 +2856,13 @@
         "reducing the hyperedge to independent pairwise bridges",
         "equating Hyperemergence with Hyperorganization",
         "claiming the selected source nodes are sufficient for either target",
-        "promoting a portal entry into an implementation that its field does not expose"
+        "inferring confirmation from refutation-only candidate assessment"
       ],
       "obligations": [
         "Derive field-native maps from each selected source AST into both target accounts.",
         "Construct a substantive coupling in which topological continuity, structure component relations, mechanical rewrites, dynamical paths, and geometric transport commute under independently stated acceptance criteria.",
         "State and test the joint condition under which emergence and organization co-arise.",
-        "Replace portal-only entry selections when Hyperemergence exposes deeper native declarations."
+        "Establish field-native links between pre-stabilization candidate refutation and organized phase protection rules."
       ]
     },
     {
@@ -694,7 +2871,12 @@
         {
           "field": "hyperreality",
           "nodes": [
-            "entry"
+            "RealityKind",
+            "controlledBefore",
+            "RealityRegistry",
+            "RealityRegistry.wellShaped",
+            "wellFounded",
+            "suBisimCriterion"
           ],
           "role": "reality account",
           "classification": "OPEN"
@@ -704,7 +2886,12 @@
         {
           "field": "hyperprobability",
           "nodes": [
-            "entry"
+            "Guarantee",
+            "AttractorKind",
+            "FiniteUniverse",
+            "FiniteUniverse.wellShaped",
+            "guarantees",
+            "guaranteeFrom"
           ],
           "role": "probability account conditioned on reality",
           "classification": "OPEN"
@@ -732,6 +2919,816 @@
       ],
       "obligations": [
         "Specify the reality-relative possibility space and probability semantics in field-native terms."
+      ]
+    },
+    {
+      "id": "physical-depth-grounding",
+      "sources": [
+        {
+          "field": "hypergeometry",
+          "nodes": [
+            "MetricSpace",
+            "ChartTransition",
+            "transportPath"
+          ],
+          "role": "geometric metric and chart transport context",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hypermechanics",
+          "nodes": [
+            "MechanismState",
+            "RewriteRule",
+            "applyRule",
+            "independent"
+          ],
+          "role": "exact guarded conservation rules",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperdynamics",
+          "nodes": [
+            "TransitionSystem",
+            "reachable",
+            "pathLifts"
+          ],
+          "role": "state transitions and step reachability",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperorganization",
+          "nodes": [
+            "Phase",
+            "Rule",
+            "protection",
+            "authorityHeight"
+          ],
+          "role": "bounded authority and escalation governance",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hyperphysics",
+          "nodes": [
+            "DepthTier",
+            "AuditRecord",
+            "AuditRecord.honest",
+            "ValidityBounds",
+            "evaluateTierPromotion",
+            "stepHysteresis",
+            "schedulePromotions",
+            "RouteEvidence",
+            "RouteEvidence.admissible",
+            "FaceFluxExchange",
+            "faceFluxRewriteRule",
+            "scaleBalanceConserved"
+          ],
+          "role": "E0-E8 depth-tier lattice, hysteresis, governor, and fail-closed evidence policy",
+          "classification": "FRAME"
+        }
+      ],
+      "relation": "application",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "geometric transport, conserved rewrites, transition paths, and authority rules",
+          "target": "fail-closed depth promotion, hysteresis, bounded QM governance, and route evidence",
+          "meaning": "The four structural fields supply the formal vocabulary in which Hyperphysics frames adaptive depth selection and evidence boundaries; this computational frame is realized in universe-sim without claiming physical confirmation."
+        }
+      ],
+      "preserves": [
+        "every field's owned internal AST nodes and arcs",
+        "the separation between code verification and independent physical validation",
+        "the provenance distinction between TimeLordRaps/hyperphysics and universe-sim's E0-E8 stack",
+        "fail-closed refusal of invalid observations, proxy grounding claims, and audit overclaims"
+      ],
+      "excludes": [
+        "treating universe-sim's computational frame as physical confirmation or FORM closure",
+        "conflating TimeLordRaps/hyperphysics law transport with continuum-to-quantum solvers",
+        "allowing analytical proxy backends to certify physics grounding or convergence",
+        "transporting SI units automatically across domains"
+      ],
+      "obligations": [
+        "Maintain automated differential parity between Hyperfields.Fields.Hyperphysics and universe-sim's multiphysics.hyperphysics runtime.",
+        "Establish independent physical validation and atomistic translation paths before promoting E2-E8 past PARTIALLY_IMPLEMENTED_UNVALIDATED.",
+        "Extend the discrete interior-face flux conservation embedding (`faceFluxRewriteRule`) to full boundary-flux and reactive source-term PDE ledgers."
+      ]
+    },
+    {
+      "id": "ordinal-tier-grounding",
+      "sources": [
+        {
+          "field": "hyperorder",
+          "nodes": [
+            "OrderVerdict",
+            "Order",
+            "Order.wellShaped",
+            "compare"
+          ],
+          "role": "five-valued order verdict without silent totality",
+          "classification": "FRAME"
+        },
+        {
+          "field": "ordinatics",
+          "nodes": [
+            "BoundedOrdinal",
+            "add",
+            "mul",
+            "hessenbergAdd",
+            "leftSub",
+            "fundamentalStep"
+          ],
+          "role": "exact Cantor normal form ordinals below omega^omega",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hyperprobability",
+          "nodes": [
+            "Guarantee",
+            "AttractorKind",
+            "guarantees"
+          ],
+          "role": "ordinal guarantee values omega, omega + k, omega^2, and infinity",
+          "classification": "FRAME"
+        },
+        {
+          "field": "metamathethicology",
+          "nodes": [
+            "Judgment",
+            "BridgeRule",
+            "BridgeRule.wellShaped",
+            "closeSpace"
+          ],
+          "role": "monotone transfinite inference stages >= omega",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperorganization",
+          "nodes": [
+            "Phase",
+            "protection",
+            "authorityHeight"
+          ],
+          "role": "cyclic omega authority heights and bounded protection phases",
+          "classification": "FRAME"
+        }
+      ],
+      "relation": "interpretation",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "pre-order verdict and bounded CNF arithmetic",
+          "target": "ordinal guarantees, transfinite stages, and authority heights",
+          "meaning": "Supplies exact finite-width arithmetic and non-total comparison vocabulary across ordinal-indexed targets without identifying probability exits with logical derivation stages."
+        }
+      ],
+      "preserves": [
+        "non-commutativity of ordinal addition and multiplication",
+        "separation between incomparable and conflicted verdicts",
+        "cycle-vs-tree barrier at omega"
+      ],
+      "excludes": [
+        "silent coercion of arbitrary ordinals past omega^omega",
+        "identifying Markov guarantee ordinals with inference stages"
+      ],
+      "obligations": [
+        "Prove shared omega^omega normal form functoriality across guarantee and judgment interpreters."
+      ]
+    },
+    {
+      "id": "spatiotemporal-perspective-grounding",
+      "sources": [
+        {
+          "field": "hyperchaos",
+          "nodes": [
+            "Standing",
+            "Usage",
+            "Ruling",
+            "Ruling.wellShaped",
+            "defaultRuling"
+          ],
+          "role": "ruling-gated sense resolution and external acknowledgement",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperspace",
+          "nodes": [
+            "Channel",
+            "Observation",
+            "Slice",
+            "Slice.wellShaped",
+            "adjacent",
+            "observableFrom"
+          ],
+          "role": "channel topology separated from linear slice placement",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hypertime",
+          "nodes": [
+            "TimeFrame",
+            "TimeFrame.wellShaped",
+            "declaredPrecedes"
+          ],
+          "role": "strictly increasing advance frames and branching precedence",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperobjectivity",
+          "nodes": [
+            "CheckStatus",
+            "ObjectPresentation",
+            "ObjectRegistry",
+            "sameObjectCandidate",
+            "checkInvariant"
+          ],
+          "role": "presentation transport and candidate invariance",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hypersubjectivity",
+          "nodes": [
+            "SubjStatus",
+            "SubjectClaim",
+            "ObjectRef",
+            "Perspective",
+            "LinkClaim",
+            "LinkResult",
+            "evaluateLink"
+          ],
+          "role": "refusable subject-object link keeping consciousnessStatus and objectContinuityStatus unknown",
+          "classification": "OPEN"
+        }
+      ],
+      "relation": "representation",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "unruled chaos, channel adjacency, causal time advance, and transported invariance",
+          "target": "explicit perspective link evaluation",
+          "meaning": "Constrains subject-object claims by explicit slice, advance, and transport structure while refusing any automatic settlement of phenomenal consciousness or continuous identity."
+        }
+      ],
+      "preserves": [
+        "fail-closed refusal of unacknowledged external rulings",
+        "channel-vs-placement separation in hyperspace",
+        "consciousnessStatus and objectContinuityStatus fixed at unknown"
+      ],
+      "excludes": [
+        "inferring objective identity continuity from subject claims",
+        "normalizing channel adjacency into linear coordinate adjacency"
+      ],
+      "obligations": [
+        "Supply independent observational invariants before revising any UNKNOWN status in Hypersubjectivity."
+      ]
+    },
+    {
+      "id": "ethical-electrophysics-synthesis",
+      "sources": [
+        {
+          "field": "hyperethics",
+          "nodes": [
+            "WillComponent",
+            "WillRole",
+            "roleOf",
+            "temporalChain",
+            "InvariantSource",
+            "WillProfile",
+            "isTrueMoralOperator",
+            "ArchitectRecord",
+            "architectRecordCoherent"
+          ],
+          "role": "six-component will tensor, 3/2/1 roles, and source-based moral discriminator",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperphysics",
+          "nodes": [
+            "DepthTier",
+            "Warrant",
+            "LawTransport",
+            "ValidityBounds",
+            "RouteEvidence"
+          ],
+          "role": "domain-tagged physical transport and validity gating",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "metamathethicology",
+          "nodes": [
+            "MetaDomain",
+            "Judgment",
+            "BridgeRule",
+            "BridgeRule.wellShaped",
+            "OperationSpace",
+            "closeSpace"
+          ],
+          "role": "explicit bridge-and-licence gated will electrophysics",
+          "classification": "FRAME"
+        }
+      ],
+      "relation": "application",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "six-component will roles plus physical transport bounds",
+          "target": "licence-gated cross-domain combination judgment",
+          "meaning": "Reads the 3/2/1 state-coefficient-driving structure onto second-order electrical combination terms only inside Metamathethicology when cross-domain bridge licences are explicitly adopted."
+        }
+      ],
+      "preserves": [
+        "independence of self-representation from self-sourced invariant will",
+        "refusal of unlicenced electrical reading of moral operator status",
+        "ARCH-05 removal of retired metalogic tag from MetaDomain"
+      ],
+      "excludes": [
+        "reducing Hyperethics will invariants to capacitance or charge",
+        "automatically licensing physics-to-ethics transport outside an explicit OperationSpace"
+      ],
+      "obligations": [
+        "Maintain strict separation between L2 will primitives and combination-field electrical equations."
+      ]
+    },
+    {
+      "id": "non-well-founded-reflection-tower",
+      "sources": [
+        {
+          "field": "grounded-hyperset-theory",
+          "nodes": [
+            "APG",
+            "isEmpty",
+            "hasCycles",
+            "isWellFounded",
+            "bisimilar",
+            "canonicalSize"
+          ],
+          "role": "Accessible Pointed Graphs, cycle detection, and Aczel AFA bisimulation quotients",
+          "classification": "FRAME"
+        },
+        {
+          "field": "grounded-hypercalculi",
+          "nodes": [
+            "TuringDegree",
+            "TuringDegree.jump",
+            "ComputationalQuery",
+            "TierVerdict",
+            "decideAtTier",
+            "analyzeConclusionLevel",
+            "evalStagesWithinBudget"
+          ],
+          "role": "strict oracle-level dominance, budgeted evaluation, and conclusion tier lift",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hypermath",
+          "nodes": [
+            "FiltrationRung",
+            "FinFormKernel",
+            "DEntry",
+            "abstractedFrom",
+            "reflectionEntry",
+            "derivableIn"
+          ],
+          "role": "bounded-universe D-entry reflection and derivableIn judgements",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperstructure",
+          "nodes": [
+            "RecursiveStructure",
+            "RecursiveStructure.wellShaped"
+          ],
+          "role": "typed recursive closure distinct from dangling references",
+          "classification": "FRAME"
+        }
+      ],
+      "relation": "interpretation",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "AFA bisimulation quotient and strict oracle-tier lifting",
+          "target": "stratified D-entry reflection and recursive structure closure",
+          "meaning": "Clarifies where cyclic self-inclusion (Quine atom bisimilarity) and diagonal conclusion lifting sit relative to finite D-entry reflection and typed recursive closure."
+        }
+      ],
+      "preserves": [
+        "bisimilarity of Quine atom and 2-cycle distinct from empty hyperset",
+        "undecidableAtTier refusal whenever oracleLevel <= complexityRank",
+        "explicit boundary between placeholder tokens above tier and actual halting proofs"
+      ],
+      "excludes": [
+        "equating hash placeholder verdicts with halting decision procedures",
+        "collapsing non-well-founded APGs into well-founded trees"
+      ],
+      "obligations": [
+        "Keep oracle placeholder tokens strictly segregated from certified FORM claims."
+      ]
+    },
+    {
+      "id": "compositional-chemistry-mechanics",
+      "sources": [
+        {
+          "field": "hypermechanics",
+          "nodes": [
+            "MechanismState",
+            "RewriteRule",
+            "applyRule"
+          ],
+          "role": "exact guarded discrete balance preservation",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperorder",
+          "nodes": [
+            "OrderVerdict",
+            "Order",
+            "compare"
+          ],
+          "role": "pre-order conflict and incomparability sensitivity",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperchemistry",
+          "nodes": [
+            "SatStatus",
+            "PortSpec",
+            "PortRelation",
+            "Wire",
+            "CompositionOutcome",
+            "composePorts"
+          ],
+          "role": "multiplicity-preserving finite port composition and UNSAT wiring checks",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hyperphysics",
+          "nodes": [
+            "FaceFluxExchange",
+            "faceFluxRewriteRule",
+            "scaleBalanceConserved",
+            "ValidityBounds"
+          ],
+          "role": "conservation ledger and scale-consistency gate",
+          "classification": "FRAME"
+        }
+      ],
+      "relation": "application",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "witness-preserving port composition and guarded rewrites",
+          "target": "face-flux exchange and scale conservation validation",
+          "meaning": "Aligns discrete port-composition multiplicity conservation and guarded state rewrites with Hyperphysics interior face-flux conservation without claiming continuous PDE convergence."
+        }
+      ],
+      "preserves": [
+        "hidden-wire witness multiplicity rather than deduplicating existential support",
+        "explicit UNSAT reporting on domain-mismatched port wiring",
+        "strict integer scale-balance tolerance checking"
+      ],
+      "excludes": [
+        "projecting satisfiable wiring without conserving multiplicities",
+        "promoting finite port satisfiability into quantum convergence confirmation"
+      ],
+      "obligations": [
+        "Bind port-level species conservation to continuum source-sink reaction terms under explicit physical units."
+      ]
+    },
+    {
+      "id": "integration-execution-governance",
+      "sources": [
+        {
+          "field": "hyperlogic",
+          "nodes": [
+            "SignModel",
+            "isModel"
+          ],
+          "role": "model declarations requiring acyclic replay order",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hypermath",
+          "nodes": [
+            "FinFormKernel",
+            "DEntry"
+          ],
+          "role": "recursive mathematical carrier allowed in ontology",
+          "classification": "FRAME"
+        },
+        {
+          "field": "metamathethicology",
+          "nodes": [
+            "BridgeRule",
+            "OperationSpace",
+            "OperationSpace.wellShaped"
+          ],
+          "role": "staged cross-domain bridge rules",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hyperstratum",
+          "nodes": [
+            "EpistemicClass",
+            "BridgeRelation",
+            "BridgeContract",
+            "BridgeContract.wellShaped",
+            "ExecutionEdge",
+            "executionOrder"
+          ],
+          "role": "acyclic execution ordering and target non-FORM integration gate",
+          "classification": "FRAME"
+        }
+      ],
+      "relation": "representation",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "field ontologies and bridge rules",
+          "target": "Kahn executionOrder DAG check and BridgeContract validator",
+          "meaning": "Requires execution schedules to form a finite DAG under lexicographic Kahn sort while allowing referenced ontologies to contain recursive structures, and refuses target FORM certification."
+        }
+      ],
+      "preserves": [
+        "separation between cyclic ontology allowance and acyclic execution requirement",
+        "fail-closed refusal of targetClass == form in bridge declarations"
+      ],
+      "excludes": [
+        "self-certification of correspondence validity via registry schemas",
+        "rejecting recursive mathematical ontologies on execution-DAG grounds"
+      ],
+      "obligations": [
+        "Keep Hyperstratum integration-registry schema synchronized with promoted Lean field exports."
+      ]
+    },
+    {
+      "id": "definitional-grammar-folds",
+      "sources": [
+        {
+          "field": "hyperlogic",
+          "nodes": [
+            "Status",
+            "LogicRelation",
+            "SignModel",
+            "isModel"
+          ],
+          "role": "triangle carrier, turn operation, and period-3 orbit",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hypermath",
+          "nodes": [
+            "FiltrationRung",
+            "FinFormKernel",
+            "DEntry"
+          ],
+          "role": "self-kernel form carrier and period-2 box orbit",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperethics",
+          "nodes": [
+            "WillComponent",
+            "WillRole",
+            "WillProfile",
+            "isTrueMoralOperator"
+          ],
+          "role": "creation/will vocabulary checked for role alignment",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hypergrammar",
+          "nodes": [
+            "Discipline",
+            "Warrant",
+            "Position",
+            "Orbit",
+            "Signature",
+            "Residue",
+            "Fold",
+            "Fold.residue",
+            "combineWarrant",
+            "noTerminal",
+            "noInitial"
+          ],
+          "role": "vacant role alignment, orbit period residue, and ground/substrate absence tests",
+          "classification": "FRAME"
+        }
+      ],
+      "relation": "representation",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "foundation L0 terms and orbit periods",
+          "target": "Signature, Fold.residue, and Warrant combinators",
+          "meaning": "Aligns structural roles without importing foundational axioms and records period-2 vs period-3 orbit mismatches explicitly inside Residue."
+        }
+      ],
+      "preserves": [
+        "vacancy of structural positions without domain occupants",
+        "destruction of warrant across two sequential BORROWED_FORM folds",
+        "absence of terminal ground and initial substrate along derived folds"
+      ],
+      "excludes": [
+        "importing hypermath or hyperlogic theorems via role correspondence",
+        "promoting a BORROWED_FORM alignment to a DERIVED theorem transport"
+      ],
+      "obligations": [
+        "Keep shared role names separate from theorem equivalence between foundations."
+      ]
+    },
+    {
+      "id": "biological-comprehension-stack",
+      "sources": [
+        {
+          "field": "hyperphysics",
+          "nodes": [
+            "DepthTier",
+            "FaceFluxExchange",
+            "scaleBalanceConserved",
+            "RouteEvidence"
+          ],
+          "role": "physical conservation substrate",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperdynamics",
+          "nodes": [
+            "TransitionSystem",
+            "reachable",
+            "pathLifts"
+          ],
+          "role": "deterministic state transitions and trajectory reachability",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperchemistry",
+          "nodes": [
+            "SatStatus",
+            "PortSpec",
+            "PortRelation",
+            "Wire",
+            "CompositionOutcome",
+            "composePorts"
+          ],
+          "role": "compositional operations of subpart interactions",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperorganization",
+          "nodes": [
+            "Phase",
+            "Rule",
+            "protection"
+          ],
+          "role": "organizational protection and cycle classification",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "hyperbiology",
+          "nodes": [
+            "Wiring",
+            "BitState",
+            "transition",
+            "eventualCycle",
+            "observationalQuotient",
+            "wiringQuotient",
+            "reactionBalanced"
+          ],
+          "role": "wiring-dependent macroscopic period, coarsest exact observer quotient, and bounded stoichiometry",
+          "classification": "OPEN"
+        }
+      ],
+      "relation": "application",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "conserved subpart composition, dynamics, and organization",
+          "target": "comprehensional wiring cycle and observer quotient",
+          "meaning": "Exhibits how identical subpart operators yield different macroscopic periods under feedback vs feedforward wiring and coarsen to observer-dependent whole states without defining life."
+        }
+      ],
+      "preserves": [
+        "observer dependence of coarsest future-preserving quotient blocks",
+        "dependence of Hyperbiology grounding on prior Hyperchemistry composition laws",
+        "exact integer atom and charge neutrality in bounded reaction checks"
+      ],
+      "excludes": [
+        "equating finite two-bit quotient blocks with autonomous living organisms",
+        "claiming a grounded hyperbiology layer prior to full hyperchemistry composition"
+      ],
+      "obligations": [
+        "Establish a grounded hyperchemistry composition law before attempting any biological closure."
+      ]
+    },
+    {
+      "id": "origination-counterfactual-frame",
+      "sources": [
+        {
+          "field": "hyperorder",
+          "nodes": [
+            "OrderVerdict",
+            "Order",
+            "compare"
+          ],
+          "role": "non-ranking partial precedence comparison",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperreality",
+          "nodes": [
+            "RealityKind",
+            "controlledBefore",
+            "RealityRegistry"
+          ],
+          "role": "reality layer and preality presentation framing",
+          "classification": "FRAME"
+        },
+        {
+          "field": "hyperstructure",
+          "nodes": [
+            "SempiternalityView",
+            "RecursiveStructure"
+          ],
+          "role": "sempiternal component and structure bounds",
+          "classification": "FRAME"
+        },
+        {
+          "field": "metamathethicology",
+          "nodes": [
+            "MetaDomain",
+            "OperationSpace",
+            "closeSpace"
+          ],
+          "role": "combination-substrate separation from origination comparison",
+          "classification": "FRAME"
+        }
+      ],
+      "targets": [
+        {
+          "field": "meta-morphoscripted-origination",
+          "nodes": [
+            "ComponentKind",
+            "Placement",
+            "Connect",
+            "OriginationStep",
+            "TilingFrame",
+            "OriginationState",
+            "applyOriginationStep",
+            "runOriginationPlan",
+            "isTiled",
+            "DeclarationWindow.valid"
+          ],
+          "role": "bounded habitat-device tiling witness and oldest-first non-ranking chronology check",
+          "classification": "OPEN"
+        }
+      ],
+      "relation": "representation",
+      "order": "directed",
+      "status": "OPEN",
+      "mappings": [
+        {
+          "source": "partial order, preality channel separation, and bounded configuration checks",
+          "target": "replayable tiling construction and chronological declaration checks",
+          "meaning": "Captures finite grid placement, token budget accounting, history vs configuration separation, and non-ranking alphabetical tradition lists as an open worktree-backed frame."
+        }
+      ],
+      "preserves": [
+        "configuration commutation alongside distinct construction history retention",
+        "non-ranking alphabetical tradition checks and oldest-first windows",
+        "explicit boundary between worktree counterfactual toy and public memetic theory"
+      ],
+      "excludes": [
+        "claiming physical sempiternality realization or infinite-grid tiling",
+        "inferring historical religious consensus from bounded schema checks"
+      ],
+      "obligations": [
+        "Publish and reconcile worktree origination tools with SCOPE.md and PLACEMENT.md before upgrading provenance."
       ]
     }
   ]

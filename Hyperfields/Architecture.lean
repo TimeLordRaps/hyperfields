@@ -99,6 +99,7 @@ def stageOf (id : RepoId) : Nat :=
   | .hyperorder => 2
   | .hyperchaos => 2
   | .hyperemergence => 2
+  | .hyperorganization => 2
   | .hypertime => 3
   | .hyperspace => 3
   | .hyperdynamics => 3
@@ -107,15 +108,14 @@ def stageOf (id : RepoId) : Nat :=
   | .hyperstructure => 3
   | .hyperphysics => 4
   | .hyperethics => 4
+  | .hyperprobability => 4
   | .hyperobjectivity => 5
   | .hypersubjectivity => 5
   | .hypergrammar => 6
-  | .hyperorganization => 6
   | .hyperchemistry => 7
   | .hyperbiology => 7
   | .groundedHypercalculi => 8
   | .groundedHypersetTheory => 8
-  | .hyperprobability => 8
   | .ordinatics => 8
   | .metamathethicology => 8
   | .metaMorphoscriptedOrigination => 8
@@ -128,14 +128,14 @@ def stageOf (id : RepoId) : Nat :=
 def allIds : List RepoId := [
   .hypermath, .hyperlogic,
   .hypertopology, .hypergeometry,
-  .hyperorder, .hyperchaos, .hyperemergence,
+  .hyperorder, .hyperchaos, .hyperemergence, .hyperorganization,
   .hypertime, .hyperspace, .hyperdynamics, .hypermechanics, .hyperreality,
   .hyperstructure,
-  .hyperphysics, .hyperethics,
+  .hyperphysics, .hyperethics, .hyperprobability,
   .hyperobjectivity, .hypersubjectivity,
-  .hypergrammar, .hyperorganization,
+  .hypergrammar,
   .hyperchemistry, .hyperbiology,
-  .groundedHypercalculi, .groundedHypersetTheory, .hyperprobability,
+  .groundedHypercalculi, .groundedHypersetTheory,
   .ordinatics, .metamathethicology, .metaMorphoscriptedOrigination,
   .hyperstratum
 ]
@@ -242,6 +242,20 @@ theorem every_stage_is_nonneg :
 theorem catalogue_and_stages_agree : allIds.length = 28 := by
   decide
 
+-- L4DEL: title: Hyperorganization comes about with Hyperemergence
+-- L4DEL: intuition: The availability order gives the two fields the same stage, matching their co-emergent graph relation without identifying their structures.
+/-- Hyperorganization and Hyperemergence become available together. -/
+theorem organization_coemerges_with_emergence :
+    stageOf .hyperorganization = stageOf .hyperemergence := by
+  decide
+
+-- L4DEL: title: Hyperprobability is after Hyperreality
+-- L4DEL: intuition: Probability becomes available only after reality, while remaining a distinct field with its own unresolved semantics.
+/-- Hyperreality strictly precedes Hyperprobability in the availability order. -/
+theorem probability_follows_reality :
+    stageOf .hyperreality < stageOf .hyperprobability := by
+  decide
+
 /-- Every catalogued field has a non-empty axis profile. -/
 -- L4DEL: title: Every field answers some question
 -- L4DEL: intuition: A field with no axis would be a field that answers nothing, so the table is checked to have no such entry.
@@ -301,6 +315,140 @@ theorem the_shape_pairs_are_declared :
        pairing.left == .hypergeometry && pairing.right == .hyperspace) &&
      pairings.any (fun pairing =>
        pairing.left == .hypertopology && pairing.right == .hypertime)) = true := by
+  decide
+
+/-!
+## From-nothing constructive progression across all 28 fields
+
+Stages `0..8` organize how fields become available from empty prerequisites
+(`constructedFrom .hypermath = []`, `constructedFrom .hyperlogic = []`) through
+abstract geometry/topology, order/chaos/organization, dynamics/mechanics,
+fundamental physics/ethics/probability, observation interfaces, definitional
+grammar, and the natural sciences (`hyperchemistry`, `hyperbiology`) into closure
+calculi and governance.
+-/
+
+-- L4DEL: title: Architectural band of a field in the from-nothing progression
+-- L4DEL: intuition: Groups stages zero through eight into conceptual strata leading from empty-ground self-kernels to special sciences and closure calculi.
+/-- Named architectural strata underlying the 9 availability stages (`0..8`). -/
+inductive FoundationBand where
+  | exNihiloSelfKernel
+  | formAndShape
+  | orderChaosCoemergence
+  | spatiotemporalDynamics
+  | physicalNormativeProbability
+  | epistemicInterface
+  | definitionalGrammar
+  | specialSciences
+  | closureAndMetaCalculi
+  deriving Repr, BEq, DecidableEq
+
+-- L4DEL: title: Assign each field to its architectural band
+-- L4DEL: intuition: Reads the band directly off `stageOf` so availability stages and strata cannot drift apart.
+/-- Map each `RepoId` to its `FoundationBand`. -/
+def bandOf (id : RepoId) : FoundationBand :=
+  match stageOf id with
+  | 0 => .exNihiloSelfKernel
+  | 1 => .formAndShape
+  | 2 => .orderChaosCoemergence
+  | 3 => .spatiotemporalDynamics
+  | 4 => .physicalNormativeProbability
+  | 5 => .epistemicInterface
+  | 6 => .definitionalGrammar
+  | 7 => .specialSciences
+  | _ => .closureAndMetaCalculi
+
+-- L4DEL: title: Direct constructive prerequisite basis of each field
+-- L4DEL: intuition: Records which earlier fields each stage builds upon, starting from empty prerequisite lists at Stage 0 (`hypermath` and `hyperlogic`) through `hyperphysics`, `hyperchemistry`, and `hyperbiology`.
+/-- Direct upstream basis fields in the constructive availability DAG. -/
+def constructedFrom : RepoId → List RepoId
+  | .hypermath => []
+  | .hyperlogic => []
+  | .hypertopology => [.hypermath, .hyperlogic]
+  | .hypergeometry => [.hypermath, .hyperlogic]
+  | .hyperorder => [.hyperlogic, .hypertopology]
+  | .hyperchaos => [.hyperlogic, .hypergeometry]
+  | .hyperemergence => [.hypergeometry, .hypertopology]
+  | .hyperorganization => [.hypergeometry, .hypertopology]
+  | .hypertime => [.hypertopology, .hyperorder]
+  | .hyperspace => [.hypergeometry, .hypertopology]
+  | .hyperdynamics => [.hypertopology, .hyperorder, .hyperchaos]
+  | .hypermechanics => [.hypergeometry, .hyperorder]
+  | .hyperreality => [.hypermath, .hyperemergence, .hyperorganization]
+  | .hyperstructure => [.hypergeometry, .hypertopology, .hyperorganization]
+  | .hyperphysics => [.hypergeometry, .hypermechanics, .hyperdynamics, .hyperorganization]
+  | .hyperethics => [.hypermath, .hyperlogic, .hyperorder, .hyperstructure]
+  | .hyperprobability => [.hyperdynamics, .hyperreality]
+  | .hyperobjectivity => [.hyperethics, .hyperreality, .hyperphysics]
+  | .hypersubjectivity => [.hyperethics, .hyperchaos, .hyperspace, .hypertime]
+  | .hypergrammar => [.hypermath, .hyperlogic, .hyperethics, .hyperobjectivity, .hypersubjectivity]
+  | .hyperchemistry => [.hypermechanics, .hyperorder, .hyperphysics, .hypergrammar]
+  | .hyperbiology => [.hyperphysics, .hyperdynamics, .hyperchemistry, .hyperorganization, .hypergrammar]
+  | .ordinatics => [.hyperorder, .hyperorganization, .hyperprobability]
+  | .groundedHypersetTheory => [.hypermath, .hyperstructure, .hyperreality, .hypergrammar]
+  | .groundedHypercalculi => [.hyperlogic, .hypermath, .hyperdynamics, .hypergrammar, .hyperchemistry]
+  | .metamathethicology => [.hyperphysics, .hyperethics, .hyperprobability]
+  | .metaMorphoscriptedOrigination => [.hyperorder, .hyperreality, .hyperethics, .hypersubjectivity, .hypergrammar]
+  | .hyperstratum => [.hyperlogic, .hypermath, .hyperphysics, .hyperchemistry, .hyperbiology]
+
+-- L4DEL: title: Co-emergent and bidirectional citation pairs
+-- L4DEL: intuition: Keeps mutual co-emergence and citation-without-import separate from the acyclic constructive prerequisite DAG.
+/-- Symmetric or intra-stage pairings (`hypermath ↔ hyperlogic`, `hyperemergence ↔ hyperorganization`). -/
+def coemergentPartners : List (RepoId × RepoId) := [
+  (.hypermath, .hyperlogic),
+  (.hyperemergence, .hyperorganization)
+]
+
+-- L4DEL: title: Compute transitive constructive ancestors of a field
+-- L4DEL: intuition: Unrolls direct bases up to ten steps over the finite 28-field DAG so ancestry back to Stage 0 and across science stages is kernel-checkable.
+/-- Transitive prerequisite closure of `id` under `constructedFrom`. -/
+def ancestorsOf (id : RepoId) : List RepoId :=
+  let step : List RepoId → List RepoId := fun current =>
+    (current ++ current.flatMap constructedFrom).eraseDups
+  (List.range 10).foldl (fun acc _ => step acc) (constructedFrom id).eraseDups
+
+-- L4DEL: title: Verify Stage 0 self-kernels start from empty constructive prerequisites
+-- L4DEL: intuition: Confirms `hypermath` and `hyperlogic` carry empty `constructedFrom` lists and require no external substrate import.
+/-- Stage 0 fields have empty constructive bases (`[]`). -/
+theorem stage_zero_constructs_from_nothing :
+    constructedFrom .hypermath = [] ∧
+    constructedFrom .hyperlogic = [] ∧
+    stageOf .hypermath = 0 ∧
+    stageOf .hyperlogic = 0 := by
+  decide
+
+-- L4DEL: title: Verify every nonzero stage declares explicit earlier bases and stays acyclic
+-- L4DEL: intuition: Checks across all 28 fields that stages above zero name non-empty prerequisites strictly earlier in availability order (with Chemistry before Biology in Stage 7) and no field is its own ancestor.
+/-- `constructedFrom` is strictly stratified, irreflexive across closures, and total above Stage 0. -/
+theorem constructive_dag_is_strictly_acyclic_and_stage_monotone :
+    allIds.all (fun id =>
+      (stageOf id == 0 || !(constructedFrom id).isEmpty) &&
+      !(ancestorsOf id).contains id &&
+      (constructedFrom id).all (fun base =>
+        stageOf base < stageOf id || (base == .hyperchemistry && id == .hyperbiology))) = true := by
+  decide
+
+-- L4DEL: title: Verify every field above Stage 0 traces back to Hypermath or Hyperlogic
+-- L4DEL: intuition: Establishes constructively in the kernel that the Stage 0 from-nothing pair underpins all 26 subsequent ecosystem fields.
+/-- Every field with `stageOf > 0` has `.hypermath` or `.hyperlogic` in its transitive constructive basis. -/
+theorem all_fields_reduce_constructively_to_stage_zero :
+    allIds.all (fun id =>
+      stageOf id == 0 ||
+      ((ancestorsOf id).contains .hypermath && (ancestorsOf id).contains .hyperlogic)) = true := by
+  decide
+
+-- L4DEL: title: Verify constructive grounding chain for physics, chemistry, and biology
+-- L4DEL: intuition: Confirms the natural-science progression from Stage 0 through geometry, mechanics, dynamics, physics, and chemistry cleanly feeds biology inside the verified DAG.
+/-- Physics (`4`) → Chemistry (`7`) → Biology (`7`) constructs cleanly from Stage 0 self-kernels. -/
+theorem science_tower_grounds_physics_chemistry_biology_from_nothing :
+    bandOf .hyperphysics = .physicalNormativeProbability ∧
+    bandOf .hyperchemistry = .specialSciences ∧
+    bandOf .hyperbiology = .specialSciences ∧
+    stageOf .hyperphysics < stageOf .hyperchemistry ∧
+    (ancestorsOf .hyperphysics).contains .hypermechanics = true ∧
+    (ancestorsOf .hyperchemistry).contains .hyperphysics = true ∧
+    (ancestorsOf .hyperbiology).contains .hyperphysics = true ∧
+    (ancestorsOf .hyperbiology).contains .hyperchemistry = true := by
   decide
 
 end Hyperfields.Architecture

@@ -61,9 +61,16 @@ real?" does not arise.
 | 4 | `==` simulation | L0 relation, strongest, narrowest scope, hardest to earn |
 
 The filtration is a chain by strength, but it is *branched* because rung 3 is
-an operation on rungs 1–2 rather than a peer of them. `QuadrilateralFiltration.lean`
-already carries `AbstractedFrom`, `abstractedRefl`, `abstractedSymm`,
-`abstractedTrans`, and `abstractedNotCongruentAtCycle`.
+an operation on rungs 1–2 rather than a peer of them. On `hypermath`'s `main`,
+`QuadrilateralFiltration.lean` carries `AbstractedFrom`, `abstractedRefl`,
+`abstractedSymm`, `abstractedTrans`, and `abstractedNotCongruentAtCycle`.
+
+`hypermath` pull request 1, open on 2026-11-28 and not merged, changes this.
+There `AbstractedFrom` is proper containment of claims, so it is one-way:
+`abstractedIrrefl` and `abstractedAsymm` replace the first two lemmas, and the
+reflexive and symmetric lemmas move to the grounded same-claims relation as
+`congruentFromPathRefl` and `congruentFromPathSymm`. Whether `~=` should stay
+one-way is an open question with the author.
 
 `hyperlogic` carries a **triangular** filtration: shape, matter, reading, with
 `closure` as the irreducible where all three coincide.
@@ -74,7 +81,7 @@ not same content (`GC-2`, `nd-shape-is-not-content`).
 
 ### The abstraction branch is the link
 
-The abstraction deduction — going backwards against abstraction, readingding
+The abstraction deduction — going backwards against abstraction, adding
 information that was left out and removing information that was added — is a
 *cycle off the filtration back onto the filtration*. That is the same shape as
 `hyperlogic`'s circuit.
@@ -161,29 +168,41 @@ composition, with its greater consequences.
 
 ## The two moves out of the grounded packages
 
-### 1. Reflection moves into the self-kernel in `hypermath`
+  Both moves are **done**. What remains is the honest record of where each
+  piece now lives.
 
-The reflection operation currently in `grounded-hypercalculi` is
-`QuotationNode.self_quoting` — a reflexive quotation node `t = Quote(t)`, a
-reflexive non-well-founded quotation graph under AFA.
+  ### 1. Reflection is grounded in the self-kernel in `hypermath`
 
-- The **Language Calculus bits stay** in `grounded-hypercalculi`: grammars,
-  production rules, the RPN proof checker, `MetamathDatabase`.
-- The **reflection bits move** and become *grounded* in `hypermath`'s
-  reflection and other forms.
+  The reflection operation in `grounded-hypercalculi` is
+  `QuotationNode.self_quoting` — a reflexive quotation node `t = Quote(t)`, a
+  reflexive non-well-founded quotation graph under AFA.
 
-### 2. `derivable-in` moves into `hypermath`
+  - The **Language Calculus bits stay** in `grounded-hypercalculi`: grammars,
+    production rules, the RPN proof checker, `MetamathDatabase`.
+  - The **reflection bits are grounded** in `hypermath`'s reflection. The
+    derivation-level ground lives in `Hypermath.L4Compositional`
+    (`reflectionEntry`, `reflectionIsGrounded`, `reflectionIsAMember`,
+    `reflectionPreservesMembership`). `QuotationNode.self_quoting` now records,
+    in its docstring, that it is the Language-Calculus *surface* of that
+    reflection — a provenance note, not a proof, and no code dependency was
+    added (`grounded-hypercalculi` keeps `dependencies = []`).
 
-`derivable-in` is currently in `metamathethicology` as `Domain.METALOGIC`,
-emitted by `reflect()`. It is one of the three independent statements of the
-derivation relation that `hyperlogic` was extracted from.
+  ### 2. `derivable-in` lives in `hypermath`; `metamathethicology` is combination fields only
 
-**`metamathethicology` should only represent combination fields.** Metalogic
-is a *subcomponent* of it, the way `will_electrophysics` is a combination of
-`will` (from `hyperethics`) and electrical law (from `hyperphysics`) — and
-`oreality` is a combination of `hyperprobability` and the declared realities.
+  `derivable-in` was in `metamathethicology` as `Domain.METALOGIC`, emitted by
+  `reflect()`. The quanta-bearing kernel relation is now `derivableIn` in
+  `hypermath`'s L4 self-kernel (`Hypermath.L4Compositional.derivableIn`, with
+  `derivableInIsDerivesIn` and `derivesIsTheAbstractionOfDerivableIn` stating
+  that it agrees with L1's `DerivesIn` and that `Derives` is its abstraction).
 
-## The derivation order
+  **`metamathethicology` now represents only combination fields.** The
+  `Domain.METALOGIC` enum value and the `reflect()` function are removed; the
+  remaining domains are `METAMATH`, `METAPHYSICS`, `METAETHICS`. What stays is
+  the combinational substrate (`OperationSpace`, `close`, `replay`) and the two
+  combination fields: `will_electrophysics` (will from `hyperethics` combined
+  with electrical law from `hyperphysics`, one circuit-class field around will
+  orientations) and `oreality` (`hyperprobability` combined with the declared
+  realities).
 
 The order in which fields become available. This is an *availability* order
 (what can be built on what), not an authority order.
@@ -192,13 +211,21 @@ The order in which fields become available. This is an *availability* order
 |---|---|---|
 | 0 | `hypermath`, `hyperlogic` | the self-kernel and its how; compose with each other |
 | 1 | `hypertopology`, `hypergeometry` | via compositionality |
-| 2 | `hyperorder`, `hyperchaos`, `hyperemergence` | also via compositionality |
-| 3 | `hypertime`, `hyperspace`, `hyperdynamics`, `hypermechanics`, `hyperreality` | appear next after `hypergeometry` and `hypertopology` |
-| 4 | `hyperphysics`, `hyperethics` | from those |
+| 2 | `hyperorder`, `hyperchaos`, `hyperemergence`, `hyperorganization` | also via compositionality; organization comes about with emergence |
+| 3 | `hypertime`, `hyperspace`, `hyperdynamics`, `hypermechanics`, `hyperreality`, `hyperstructure` | appear next after `hypergeometry` and `hypertopology` |
+| 4 | `hyperphysics`, `hyperethics`, `hyperprobability` | from those; probability is after reality |
 | 5 | `hyperobjectivity`, `hypersubjectivity` | `hyperethics` allows these |
-| 6 | `hypergrammar`, `hyperorganization` | from all of those |
+| 6 | `hypergrammar` | from all of those |
 | 7 | `hyperchemistry`, `hyperbiology` | then these |
 | 8 | `grounded-hypercalculi`, `grounded-hyperset-theory` | grounded in all the hyperfields; they allow closure |
+
+This availability table and the code-AST hypergraph are complementary. The
+table places fields by stage; `Hyperfields.Bridges` preserves the fields' own
+selected code structure and represents cross-field relations as genuine
+multi-source/multi-target hyperedges. In particular, the
+`emergence-organization` edge gives its two targets the `coemergent` hyperorder,
+while `reality-probability` is directed from `hyperreality` to
+`hyperprobability`. Both remain `OPEN` declarations rather than derivations.
 
 **`grounded-hypercalculi` then presents a foundational set of calculi to
 operationalize into novel forms of math** — about changes of hyperreality,
@@ -232,13 +259,11 @@ It has not been formalized. It is recorded here so that later work on
 
 | ID | Obligation | Status |
 |---|---|---|
-| ARCH-01 | Close `hypermath`'s seven executive opaques — either internally or with `hyperlogic`. `hyperlogic` records this as **GC-4**, "not attempted here". | OPEN |
-| ARCH-02 | Establish the *additivity* of the 2/4 filtration and the 3/3 circuit as a proposition, not an assertion. The abstraction branch is the proposed mechanism. | OPEN |
-| ARCH-03 | State the compositional subuniverse in `hypermath` L4: closure under `compose`, contains `ground`, and every member is a derivation of `ground` (the Gödelian self-representation property). | OPEN |
-| ARCH-04 | Move reflection out of `grounded-hypercalculi` and ground it in `hypermath`'s reflection. | OPEN |
-| ARCH-05 | Move `derivable-in` out of `metamathethicology` into `hypermath`; reduce `metamathethicology` to combination fields. | OPEN |
-| ARCH-06 | Give `hyperlogic` a declaration that the closure *comes to exist*, not merely that it returns after one turn. `ax-closure-self` is deliberately minimal and does not claim production. | OPEN |
-| ARCH-07 | Formalize the `hyperprobability` definition as a proposition over the hyperset of base-realities. | OPEN |
+  | ARCH-01 | Close `hypermath`'s seven executive opaques — either internally or with `hyperlogic`. `hyperlogic` records this as **GC-4**, "not attempted here". | OPEN — refined 2026-10-22: the abstraction leg (`HMSyntax → Substance`) closes given only `Congruent`-reflexivity, but the **deduction leg** (`x ≡ x → ∃ n, f2f^n ground ~~ x`) is *not* derivable from the reviewed kernel. That leg is exactly the abstraction-deduction cycle off the filtration and back; it is a genuine independent assumption, not a gap in the proof search. Closing it therefore requires either a new reviewed axiom (an orbit/reachability principle) or a `hyperlogic` import — it cannot be done internally from the 66 axioms alone. |
+  | ARCH-02 | Establish the *additivity* of the 2/4 filtration and the 3/3 circuit as a proposition, not an assertion. The abstraction branch is the proposed mechanism. | OPEN |
+  | ARCH-03 | State the compositional subuniverse in `hypermath` L4: closure under `compose`, contains `ground`, and every member is a derivation of `ground` (the Gödelian self-representation property). | **DONE** — `Hypermath.L4Compositional` states `CompositionalSubuniverse`, `compositionalSubuniverseIsClosedUnderComposition`, `groundIsMemberOfSubuniverse`, and `everyMemberIsDerivedFromGround`. |
+  | ARCH-04 | Move reflection out of `grounded-hypercalculi` and ground it in `hypermath`'s reflection. | **DONE** — the derivation-level reflection lives in `Hypermath.L4Compositional` (`reflectionEntry` and its grounding theorems); `QuotationNode.self_quoting` records itself as the Language-Calculus surface of that reflection. |
+  | ARCH-05 | Move `derivable-in` out of `metamathethicology` into `hypermath`; reduce `metamathethicology` to combination fields. | **DONE** — `derivableIn` is in `Hypermath.L4Compositional`; `Domain.METALOGIC` and `reflect()` are removed from `metamathethicology`, which is now the combinational substrate plus `will_electrophysics` and `oreality`. |
 
 ## What this document does not do
 
