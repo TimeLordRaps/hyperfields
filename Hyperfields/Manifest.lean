@@ -2,6 +2,8 @@ import Std
 import Hyperfields.Core
 import Hyperfields.Registry
 import Hyperfields.Bridges
+import Hyperfields.Fields.Hyperphysics
+import Hyperfields.Parity
 
 /-!
 # The ecosystem manifest, emitted from the Lean registry
@@ -192,6 +194,10 @@ the Python side reads the same declarations Lean checks.
 def main (args : List String) : IO Unit := do
   if args.contains "--bridges" then
     IO.println Hyperfields.Bridges.renderBridges
+  else if args.contains "--hyperphysics-vectors" then
+    IO.println Hyperfields.Fields.Hyperphysics.renderParityVectors
+  else if args.contains "--ecosystem-vectors" then
+    IO.println Hyperfields.Parity.renderEcosystemVectors
   else
     let revision ← IO.getEnv "PORTAL_REVISION"
     let revision := match revision with

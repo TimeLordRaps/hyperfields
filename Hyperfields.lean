@@ -3,6 +3,7 @@ import Hyperfields.Registry
 import Hyperfields.AllFields
 import Hyperfields.Bridges
 import Hyperfields.Manifest
+import Hyperfields.Parity
 
 /-!
 # Hyperfields
