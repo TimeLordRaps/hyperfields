@@ -160,10 +160,10 @@ def hypermechanics : Entry := mkUnpublishedEntry .hypermechanics
 
 -- L4DEL: title: Hypergrammar
 -- L4DEL: intuition: Hypergrammar is the communicative field for forming and relating expressions across the ecosystem.
--- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hypergrammar/tree/045435a452d3380b6492c5619da8488865238e80
+-- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hypergrammar/tree/db9acc61ae969d9c11776f26a3a319db5b86f094
 def hypergrammar : Entry := mkPublicEntry .hypergrammar .hyperfield
   .fieldPrimitive [.formative, .communicative] "A source-defined grammatical layer whose current public description is: the solution."
-  "045435a452d3380b6492c5619da8488865238e80"
+  "db9acc61ae969d9c11776f26a3a319db5b86f094"
 
 -- L4DEL: title: Hyperlogic
 -- L4DEL: intuition: Hyperlogic is presented as Hypermath's logic counterpart.
