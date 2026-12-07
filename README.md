@@ -231,3 +231,5 @@ They do not establish that those models are the intended ones, and they assert n
 physical or metaphysical. The three bridges remain declarations.
 
 Licensed under Apache-2.0.
+
+[![Sponsor TimeLordRaps](https://img.shields.io/badge/Sponsor-TimeLordRaps-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/TimeLordRaps)
