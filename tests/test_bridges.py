@@ -38,7 +38,7 @@ class TestBridgeRecordPresence:
 
     def test_record_is_valid_json(self) -> None:
         document = json.loads(default_bridges_path().read_text(encoding="utf-8"))
-        assert document["schema"] == "hyperstratum-integration-0.1"
+        assert document["schema"] == "hyperfields-hypergraph-0.2"
         assert document["classification"] == "FRAME"
 
     def test_missing_record_raises(self, tmp_path: Path) -> None:
@@ -66,7 +66,7 @@ class TestBridgeRecordPresence:
         wrong.write_text(
             json.dumps(
                 {
-                    "schema": "hyperstratum-integration-0.1",
+                    "schema": "hyperfields-hypergraph-0.2",
                     "classification": "FORM",
                     "bridges": [],
                 }

@@ -9,8 +9,9 @@ a build product rather than a second copy of the record.
 ``src/hyperfields/bridges.json`` had the same problem in a worse form: it was
 a copy of hyperstratum's integration registry, and the Python side read it
 while the Lean side declared the same three bridges separately. The Lean
-``Hyperfields.Bridges`` module now declares them, and the bridge record is
-rendered from there.
+``Hyperfields.Bridges`` module now declares them together with field-owned
+code-AST graphs and multi-source/multi-target hyperedges, and the complete
+bridge record is rendered from there.
 
 This gate emits both records from Lean and compares them to the committed
 files field for field, entry for entry. A mismatch is a failure, never a
@@ -189,10 +190,10 @@ def compare_bridges(committed: dict[str, Any], rendered: dict[str, Any]) -> list
     """Return every disagreement between the committed and rendered bridge records.
 
     The comparison is field for field and bridge for bridge, and it also
-    checks the two properties that matter most: every bridge must still be
-    ``OPEN``, and no bridge may have a ``FORM`` target. A bridge that had
-    silently become closed, or that had acquired a native target, would be a
-    claim the declarations do not support.
+    checks the two properties that matter most: every bridge and hyperedge
+    must still be ``OPEN``, and none may have a ``FORM`` target. The AST graph
+    and hyperedge arrays are compared exactly, because field ownership and
+    node selection are part of the published semantics.
     """
     errors: list[str] = []
 
@@ -249,6 +250,32 @@ def compare_bridges(committed: dict[str, Any], rendered: dict[str, Any]) -> list
             errors.append(f"bridge {key} is not OPEN: {bridge.get('status')!r}")
         if bridge.get("target_class") == "FORM":
             errors.append(f"bridge {key} claims a FORM target, which a declaration cannot")
+
+    for field in ("ast_graphs", "hyperedges"):
+        committed_records = committed.get(field)
+        rendered_records = rendered.get(field)
+        if not isinstance(committed_records, list) or not isinstance(
+            rendered_records, list
+        ):
+            errors.append(f"both bridge records must carry an {field!r} list")
+            continue
+        if committed_records != rendered_records:
+            errors.append(f"bridge record field {field!r} differs from Lean")
+
+    committed_hyperedges = committed.get("hyperedges")
+    if isinstance(committed_hyperedges, list):
+        for edge in committed_hyperedges:
+            edge_id = edge.get("id")
+            if edge.get("status") != "OPEN":
+                errors.append(
+                    f"hyperedge {edge_id!r} is not OPEN: {edge.get('status')!r}"
+                )
+            for target in edge.get("targets", []):
+                if target.get("classification") == "FORM":
+                    errors.append(
+                        f"hyperedge {edge_id!r} claims a FORM target, "
+                        "which a declaration cannot"
+                    )
 
     return errors
 
@@ -329,7 +356,11 @@ def write(root: Path) -> int:
     BRIDGES_PATH.write_text(
         json.dumps(rendered_bridges, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"wrote {BRIDGES_PATH} with {len(rendered_bridges.get('bridges', []))} bridges")
+    print(
+        f"wrote {BRIDGES_PATH} with "
+        f"{len(rendered_bridges.get('bridges', []))} bridges and "
+        f"{len(rendered_bridges.get('hyperedges', []))} hyperedges"
+    )
     return 0
 
 

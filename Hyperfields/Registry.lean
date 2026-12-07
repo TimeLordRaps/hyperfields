@@ -79,24 +79,24 @@ def mkUnpublishedEntry
 -- L4DEL: title: Hyperchaos
 -- L4DEL: intuition: A deliberately unresolved field frame records uses of chaos without silently choosing a native meaning.
 -- L4DEL: term: field frame = A typed place to record a proposed field while its native axioms remain unresolved.
--- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hyperchaos/tree/cead99a681f46a5cdf6fba752af96fd59b3c70e8
+-- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hyperchaos/tree/face9ba5c8e05ed52c19824831a988a6e9b9e01f
 def hyperchaos : Entry := mkPublicEntry .hyperchaos .hyperfield
   .unresolved [.formative] "An intentionally unresolved frame for the native structure of chaos."
-  "cead99a681f46a5cdf6fba752af96fd59b3c70e8"
+  "face9ba5c8e05ed52c19824831a988a6e9b9e01f"
 
 -- L4DEL: title: Hyperorder
 -- L4DEL: intuition: Hyperorder records finite ordering structure while treating an absent relation as unknown rather than false.
--- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hyperorder/tree/3b9932ce80546b3c5ad1b4616a08d1b72a0b3a03
+-- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hyperorder/tree/e06fdee328f1ac1e19dadff3f910fcd12abed06e
 def hyperorder : Entry := mkPublicEntry .hyperorder .hyperfield
   .fieldPrimitive [.formative, .communicative] "A finite partial-order frame with explicit unknown relations."
-  "3b9932ce80546b3c5ad1b4616a08d1b72a0b3a03"
+  "e06fdee328f1ac1e19dadff3f910fcd12abed06e"
 
 -- L4DEL: title: Hyperemergence
 -- L4DEL: intuition: Hyperemergence asks whether coherent behavior persists across levels rather than merely appearing at one level.
--- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hyperemergence/tree/a19d2927ce80bd82a2b68e66600a237b0f967e76
+-- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hyperemergence/tree/2bf0addf0c7be19553920799bf4ea7be35152457
 def hyperemergence : Entry := mkPublicEntry .hyperemergence .hyperfield
   (.grounded .hyperstratum) [.formative, .integrative] "A candidate cross-level coherence frame whose positive native criterion remains open."
-  "a19d2927ce80bd82a2b68e66600a237b0f967e76"
+  "2bf0addf0c7be19553920799bf4ea7be35152457"
 
 -- L4DEL: title: Hyperobjectivity
 -- L4DEL: intuition: Hyperobjectivity studies what remains invariant across situated presentations.
@@ -160,10 +160,10 @@ def hypermechanics : Entry := mkUnpublishedEntry .hypermechanics
 
 -- L4DEL: title: Hypergrammar
 -- L4DEL: intuition: Hypergrammar is the communicative field for forming and relating expressions across the ecosystem.
--- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hypergrammar/tree/045435a452d3380b6492c5619da8488865238e80
+-- L4DEL: source: Pinned repository = https://github.com/TimeLordRaps/hypergrammar/tree/ddd40aed7b47acff4dd5462bc9c402abba9dfb63
 def hypergrammar : Entry := mkPublicEntry .hypergrammar .hyperfield
   .fieldPrimitive [.formative, .communicative] "A source-defined grammatical layer whose current public description is: the solution."
-  "045435a452d3380b6492c5619da8488865238e80"
+  "ddd40aed7b47acff4dd5462bc9c402abba9dfb63"
 
 -- L4DEL: title: Hyperlogic
 -- L4DEL: intuition: Hyperlogic is presented as Hypermath's logic counterpart.

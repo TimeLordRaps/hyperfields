@@ -40,6 +40,11 @@ Lean currently checks:
 - that no initial explanation is silently represented as owner-reviewed;
 - that each of the three declared cross-field bridges is well-shaped, targets a
   non-`FORM` endpoint, and remains `OPEN`;
+- that field-owned code-AST graph fragments have unique nodes and internally owned
+  arcs, and every hyperedge selects nodes that its named field actually exposes;
+- that the declared hypergraph contains the exact semantic-register bridge, a
+  five-source/two-target co-emergent Hyperemergence–Hyperorganization edge, and a
+  directed Hyperreality-to-Hyperprobability edge;
 - the finite structure and stated properties of the five unpublished field
   candidates and of Hyperorganization's phase, protection, and authority results.
 
@@ -82,7 +87,7 @@ It exposes three surfaces:
 | Module | What it holds |
 |---|---|
 | `hyperfields.registry` | the 28 ecosystem entries, loaded from the Lean-rendered manifest |
-| `hyperfields.bridges` | the three declared cross-field bridges, with their `OPEN` status preserved |
+| `hyperfields.bridges` | the legacy pairwise bridges plus field-owned code-AST graphs and multi-source/multi-target hyperedges, with their `OPEN` status preserved |
 | `hyperfields.candidates` | the five unpublished candidates and the Lean module that checks each |
 
 The loader is strict. A missing, unreadable, or inconsistent manifest raises
@@ -158,8 +163,9 @@ to Lean `v4.35.0`.
 - [`Hyperfields/Core.lean`](Hyperfields/Core.lean) defines the ecosystem vocabulary.
 - [`Hyperfields/Registry.lean`](Hyperfields/Registry.lean) contains the source-pinned
   catalogue and its finite consistency theorems.
-- [`Hyperfields/Bridges.lean`](Hyperfields/Bridges.lean) declares the three cross-field
-  bridges and the refusals that keep them declarations.
+- [`Hyperfields/Bridges.lean`](Hyperfields/Bridges.lean) declares the legacy pairwise
+  bridges, field-owned code-AST graphs, and graph-level hyperedges, together with
+  the refusals that keep them declarations.
 - [`Hyperfields/Finite.lean`](Hyperfields/Finite.lean) and
   [`Hyperfields/Exact.lean`](Hyperfields/Exact.lean) carry the shared finite-set and
   exact-rational machinery the field ports use.
@@ -174,10 +180,32 @@ to Lean `v4.35.0`.
 
 ## The bridges
 
-Hyperstratum's integration registry declares three cross-field bridges. They are
-recorded here as typed Lean structures, and their `OPEN` status is part of the
-record rather than an inference, so a reader can see at a glance that no
-correspondence has been established.
+Hyperstratum's integration registry declares three legacy pairwise bridges. They
+remain present for compatibility. `Hyperfields.Bridges` now also represents each
+participating hyperfield as a field-owned code-AST graph and relates exact AST-node
+selections with genuine multi-source/multi-target hyperedges. Their `OPEN` status
+is part of the record rather than an inference, so a reader can see at a glance
+that no correspondence has been established.
+
+The current graph-level declarations are:
+
+- `semantic-registers`: Hyperlogic to Hypermath, preserving the exact mappings
+  shape→substance, matter→syntax, and reading→semantics as correspondences rather
+  than equalities;
+- `emergence-organization`: Hypergeometry, Hypertopology, Hyperstructure,
+  Hypermechanics, and Hyperdynamics jointly target Hyperemergence and
+  Hyperorganization under the `coemergent` hyperorder;
+- `reality-probability`: a directed Hyperreality-to-Hyperprobability edge.
+
+Together, the declared hyperedges give all eight named structural participants
+an incident edge: Hypermechanics, Hyperdynamics, Hyperstructure, Hypertopology,
+Hyperorganization, Hyperemergence, Hyperprobability, and Hypergeometry. Separate
+edges preserve the distinct co-emergence and after-reality orders instead of
+flattening both claims into one relation.
+
+Portal-only fields expose only their real `entry` node in this graph; no deeper
+AST is invented. Each field's internal nodes and arcs remain distinct from the
+cross-field hyperedges, preserving structure at the hyperorderly level.
 
 Three refusals are preserved exactly, because losing any of them would turn a
 declaration into a claim:
@@ -228,7 +256,7 @@ future gates, not implied by the catalogue compiling.
 
 The five candidate ports are finite consistency results over chosen finite models.
 They do not establish that those models are the intended ones, and they assert nothing
-physical or metaphysical. The three bridges remain declarations.
+physical or metaphysical. The bridges and hyperedges remain declarations.
 
 Licensed under Apache-2.0.
 
